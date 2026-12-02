@@ -383,8 +383,11 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef{display:inline}
 .cm-actor.flip .cm-figs{transform:scaleX(-1)}
 @keyframes cmshiver{0%,100%{transform:translateX(0)}50%{transform:translateX(-3px)}}
 @keyframes cmsway{from{transform:rotate(-4deg) translateY(1px)}to{transform:rotate(4deg) translateY(-3px)}}
-.reportbtn{position:absolute;left:8px;bottom:8px;z-index:4;width:30px;height:30px;padding:0;border-radius:50%;background:rgba(255,255,255,.5);border:1.5px solid rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;color:#7a7f89}
+.reportbtn{position:absolute;left:8px;bottom:64px;z-index:4;width:30px;height:30px;padding:0;border-radius:50%;background:rgba(255,255,255,.5);border:1.5px solid rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;color:#7a7f89}
 .reportbtn svg{width:17px;height:17px}
+.obj.hint{animation:objhint 1s ease-in-out infinite}
+@keyframes objhint{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.want.hint{white-space:normal;max-width:62%;line-height:1.3;align-items:flex-start}
 .cmtoast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:7;background:var(--paper,#fff);border:2px solid var(--blush,#E58AA0);border-radius:999px;padding:5px 16px;font-weight:700;font-size:.95rem;opacity:1;transition:opacity .4s ease}
 .cmtoast.off{opacity:0}
 .cm-sign{position:absolute;right:5%;top:2px;z-index:6;background:#F3E3C2;border:2px solid #9A6B2E;border-radius:4px;color:#6A3E12;font-weight:700;font-size:12px;padding:2px 8px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
@@ -523,7 +526,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef{display:inline}
 "use strict";
 var KEY="chamagon_v1";
 var TESTMODE=!/github\.io$/.test(location.hostname)||/[?&]test=1/.test(location.search);
-var DEF={v:1,phase:"egg",egg:0,name:"ちゃまごん",born:0,pts:0,age:0,fs:1,me:null,people:[],talk:0,pet:0,typed:0,askMe:0,askP:0,nextMeAsk:3,nextPAsk:0,done:{},last:0,pid:1,calm:true,mem:{},wx:null,fr:{names:{},lastDay:0,last:""},care:{t:0,water:0},cnt:{talk:0,pet:0,play:0},omi:null,garden:[],memos:[],mid:1,wish:{p:[],on:{},lp:0,ann:0},seen:{},fseen:{},fday:{d:0,c:0},luckyDay:0,used:{},daily:{d:0,n:0,closed:0},gd:0,gdl:0,meals:{b:8,l:12,s:15,d:18,n:21,nOn:0},hourly:0,lastHour:0,accDay:0,sibs:{rin:{phase:"none"},cat:{phase:"none"}},ctry:{},goto:{},goIdx:0,goDay:0,goStarted:0,lastFlagV:0,hatDay:null,story:{i:0,d:0,tree:""},voice:0,note:[],cm:{d:0,n:0,last:""}};
+var DEF={v:1,phase:"egg",egg:0,name:"ちゃまごん",born:0,pts:0,age:0,fs:1,me:null,people:[],talk:0,pet:0,typed:0,askMe:0,askP:0,nextMeAsk:3,nextPAsk:0,done:{},last:0,pid:1,calm:true,mem:{},wx:null,fr:{names:{},lastDay:0,last:""},care:{t:0,water:0},cnt:{talk:0,pet:0,play:0},omi:null,garden:[],memos:[],mid:1,wish:{p:[],on:{},lp:0,ann:0},seen:{},fseen:{},fday:{d:0,c:0},luckyDay:0,used:{},daily:{d:0,n:0,closed:0},gd:0,gdl:0,meals:{b:8,l:12,s:15,d:18,n:21,nOn:0},hourly:0,lastHour:0,accDay:0,sibs:{rin:{phase:"none"},cat:{phase:"none"}},ctry:{},goto:{},goIdx:0,goDay:0,goStarted:0,lastFlagV:0,hatDay:null,story:{i:0,d:0,tree:""},voice:0,note:[],cm:{d:0,n:0,last:""},taught:{}};
 var s=load();
 function load(){
   var o={};
@@ -1068,13 +1071,14 @@ function revive(){
   setTimeout(function(){react(say(L("…まま!","あ! きてくれた!","あいたかった! きてくれて うれしい!","会いたかったです。来てくださって嬉しいです。")));},350);
 }
 function fulfil(){
-  want=null;$("want").classList.remove("on");nextWantAt=Date.now()+(60000+Math.random()*50000)*chatMul();
+  want=null;$("want").classList.remove("on");clearWantHint();nextWantAt=Date.now()+(60000+Math.random()*50000)*chatMul();
   setFace("happy",2400);hearts(4);
   setTimeout(function(){react(say(L("きゃっ♪","ありがと!","ありがとう! うれしい!","ありがとうございます。嬉しいです。")));anim("hop",500);},700);
   addPts(3);
 }
 function care(kind){
   if(s.phase!=="born")return;
+  if(["water","play","pet","sleep"].indexOf(kind)>=0){if(!s.taught)s.taught={};s.taught[kind]=1;clearWantHint();}
   var was=isWilt();
   lastAct=Date.now();s.care.t=lastAct;if(kind==="water")s.care.water=lastAct;
   save();
@@ -1094,13 +1098,24 @@ var WANTS={water:{ic:"drop",t:L("おみず…","おみず ほしい","おみず 
  talk:{ic:"talk",t:L("おはなし…","おはなし して","おはなし しよう","お話ししましょう")},
  look:{ic:"star",t:L("みて…!","みて みて!","こっち みて!","見てください")},
  sleep:{ic:"moon",t:L("ねむ…","ねむい…","ねむく なった…","眠くなりました")}};
+var CARE_OBJ={water:"objCan",play:"ball",sleep:"objBed"};
+var CARE_HINT={
+ water:L("じょうろ ポン!","したの じょうろ おしてね","したの じょうろを ポンって おしてね","下のじょうろを押すとお水をあげられます"),
+ play:L("ぼーる ポン!","まんなかの ボール おしてね","まんなかの ボールを ポンって おしてね","真ん中のボールを押すと遊べます"),
+ sleep:L("おふとん ポン!","みぎの おふとん おしてね","みぎの おふとんを ポンって おしてね","右のおふとんを押すと眠れます"),
+ pet:L("なでなで〜","なでなで してね","ちゃまごんを なでなで してね","画面のちゃまごんをなでてください")};
+function careTaught(k){return !!(s.taught&&s.taught[k]);}
+function clearWantHint(){var w=$("want");if(w)w.classList.remove("hint");["objCan","ball","objBed"].forEach(function(id){var e=$(id);if(e)e.classList.remove("hint");});}
 function askWant(k){
   var list=["play","pet","talk","look"];
   if(Date.now()-(s.care.water||0)>30*60000)list.push("water","water");
   if(timeOfDay()==="night")list.push("sleep","sleep");
   k=k||((isWilt()||thirsty())?"water":pick(list));
   want={k:k,until:Date.now()+45000};
-  var w=$("want");w.innerHTML=IC[WANTS[k].ic]+"<span></span>";w.lastChild.textContent=say(WANTS[k].t);w.classList.add("on");
+  var w=$("want");w.innerHTML=IC[WANTS[k].ic]+"<span></span>";w.classList.add("on");
+  clearWantHint();
+  if(CARE_HINT[k]&&!careTaught(k)){w.lastChild.textContent=say(WANTS[k].t)+" "+say(CARE_HINT[k]);w.classList.add("hint");var oid=CARE_OBJ[k];if(oid){var oe=$(oid);if(oe)oe.classList.add("hint");}}
+  else w.lastChild.textContent=say(WANTS[k].t);
   setFace("plead",2600);anim("hop",500);
 }
 setInterval(function(){
@@ -1109,7 +1124,7 @@ setInterval(function(){
   var now=Date.now(),idle=(now-lastAct)/1000;
   if(asleep||speaking||!$("sheet").classList.contains("hide"))return;
   if(want&&now>want.until){
-    want=null;$("want").classList.remove("on");nextWantAt=now+(50000+Math.random()*40000)*chatMul();
+    want=null;$("want").classList.remove("on");clearWantHint();nextWantAt=now+(50000+Math.random()*40000)*chatMul();
     setFace("pout",4000);react(say(L("ぷー","ぷー!","もう、ぷー!","…少しすねています")));return;
   }
   if(mv.quiet>now||quietMorning())return;
