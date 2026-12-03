@@ -555,7 +555,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-03 版E-おくり";
+var APP_VER="2026-12-03 版E-おくり2";
 var TESTMODE=!/github\.io$/.test(location.hostname)||/[?&]test=1/.test(location.search);
 var DEF={v:1,phase:"egg",egg:0,name:"ちゃまごん",born:0,pts:0,age:0,fs:1,me:null,people:[],talk:0,pet:0,typed:0,askMe:0,askP:0,nextMeAsk:3,nextPAsk:0,done:{},last:0,pid:1,calm:true,mem:{},wx:null,fr:{names:{},lastDay:0,last:""},care:{t:0,water:0},cnt:{talk:0,pet:0,play:0},omi:null,garden:[],memos:[],mid:1,wish:{p:[],on:{},lp:0,ann:0},seen:{},fseen:{},fday:{d:0,c:0},luckyDay:0,used:{},daily:{d:0,n:0,closed:0},gd:0,gdl:0,meals:{b:8,l:12,s:15,d:18,n:21,nOn:0},hourly:0,lastHour:0,accDay:0,sibs:{rin:{phase:"none"},cat:{phase:"none"}},ctry:{},goto:{},goIdx:0,goDay:0,goStarted:0,lastFlagV:0,hatDay:null,story:{i:0,d:0,tree:""},voice:0,note:[],cm:{d:0,n:0,last:""},taught:{},use:{opens:0,days:0,last:0,dlast:0},feel:{d:0,log:[]},xmasG:0,evG:"",share:0,sendWho:""};
 var s=load();
@@ -2598,7 +2598,7 @@ function settings(){
     if(FL.length)h+='<p>きもち … たのしい '+fc['たのしい']+' ・ ふつう '+fc['ふつう']+' ・ つまらない '+fc['つまらない']+'</p>';
     h+='<h3>なおすノート</h3><button type="button" class="btn wide" data-act="noteview">ノートを みる ('+((s.note||[]).length)+')</button><p class="note">ちゃまごんの へんじが へんだった ときは、へやの ひだりしたの まるい ボタンを おしてね。あとで ここで 見かえせます。</p>';
     var WHO=[["おかあさん","おかあさん"],["むすめ","むすめ"],["じぶん","じぶん"]];
-    h+='<h3>かぞくに おくる</h3><p class="note">つかった ようす(ひらいた回数・最後に使った日・きもち)を かぞくの ひとに おくります。会話の 中みは おくりません。</p>';
+    h+='<h3>かんりしゃに おくる</h3><p class="note">つかった ようす(ひらいた回数・最後に使った日・きもち)を かんりしゃに おくります。会話の 中みは おくりません。</p>';
     h+='<div class="row">';WHO.forEach(function(w){h+='<button type="button" class="btn'+(s.sendWho===w[1]?' on':'')+'" data-act="sendwho" data-v="'+w[1]+'">'+w[0]+'</button>';});h+='</div>';
     h+='<div class="row"><button type="button" class="btn'+(s.share?' on':'')+'" data-act="share" data-v="1">おくる ON</button><button type="button" class="btn'+(!s.share?' on':'')+'" data-act="share" data-v="0">おくる OFF</button></div>';
     h+='<p class="note">'+(USAGE_URL?'':'※ まだ 送り先が せっていされていません。')+'</p>';
