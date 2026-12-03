@@ -1284,12 +1284,15 @@ function askSheet(){
 }
 
 /* ---------- moving around ---------- */
-var mv={x:0,busy:false};
+var mv={x:0,busy:false,d:0,xf:0,depthActive:false};
 function setT(x,y,k,rot,dur,ease){
   pet.style.transition=dur?("transform "+dur+"ms "+(ease||"ease-in-out")):"none";
   pet.style.transform="translate("+x+"px,"+y+"px) scale("+k+") rotate("+rot+"deg)";
 }
 function rng(){return Math.max(0,($("room").clientWidth-pet.offsetWidth)/2+pet.offsetWidth*0.1);}
+function prsp(d){var H=pet.offsetHeight;return {k:1.06-0.58*d,y:-H*0.44*d,xr:rng()*(1-0.34*d)};}
+function depthXY(d,xf){var pp=prsp(d);return {x:xf*pp.xr,y:pp.y,k:pp.k};}
+function maxDepth(){var st=stage();return st===0?0.5:st===1?0.78:1;}
 function canMove(){return s.phase==="born"&&!asleep&&!mv.busy&&!speaking&&$("sheet").classList.contains("hide");}
 function fin(ms){setTimeout(function(){pet.classList.remove("run","tod");mv.busy=false;if(mv.pending){var f=mv.pending;mv.pending=null;f();}},ms+(mv.pending?0:(s.calm?500:120)));}
 function tween(ms,fn,end){
@@ -1306,6 +1309,7 @@ function farX(){var R=rng(),tx=(Math.random()*2-1)*R;if(Math.abs(tx-mv.x)<60)tx=
 function act(name,force){
   if(!canMove()&&!(force&&s.phase==="born"&&!asleep&&!mv.busy))return false;
   if((name==="run"||name==="far2")&&stage()===0)name="toddle";
+  var wasDepth=mv.depthActive;mv.depthActive=false;
   mv.busy=true;mv.wild=["run","far","spiral","roll","spin","peek"].indexOf(name)>=0;
   var R=rng(),W=pet.offsetWidth,H=pet.offsetHeight,slow=s.calm?0.7:1;
   if(name==="toddle"){leg(farX(),0.05*slow,"tod",false,function(){fin(180);});}
@@ -1364,6 +1368,43 @@ function act(name,force){
     setTimeout(function(){pet.classList.remove("run");setT(dir2*(off-W*0.6),0,1,-dir2*14,380);react(stage()===0?"ばあ…!":"ばあ!");setFace("happy",1300);},1600);
     setTimeout(function(){pet.classList.add("run");setT(0,0,1,0,900);mv.x=0;},3000);fin(3950);
   }
+  else if(name==="roam"){
+    var style=pick(["zig","zig","arc","approach","retreat","uturn","approach"]);
+    var mD=maxDepth();
+    var startD=wasDepth?(mv.d||0):0, startXf=wasDepth?(mv.xf||0):Math.max(-1,Math.min(1,mv.x/(rng()||1)));
+    var dT,xfT,zig=0;
+    if(style==="approach"){startD=mD*(0.8+Math.random()*0.2);startXf=(Math.random()<0.5?-1:1)*(0.6+Math.random()*0.35);dT=Math.random()*mD*0.25;xfT=(Math.random()*2-1)*0.55;var sp0=depthXY(startD,startXf);setT(sp0.x,sp0.y,sp0.k,0,0);zig=Math.random()<0.5?2:0;}
+    else if(style==="retreat"){dT=mD*(0.7+Math.random()*0.3);xfT=(Math.random()*2-1)*0.5;zig=2+Math.floor(Math.random()*2);}
+    else{dT=Math.random()*mD;xfT=(Math.random()*2-1)*(1-0.3*dT);if(Math.abs(dT-startD)<0.18&&Math.abs(xfT-startXf)<0.4){dT=startD<mD*0.5?mD*0.85:mD*0.15;xfT=-startXf;}if(style==="zig"||style==="uturn")zig=2+Math.floor(Math.random()*2);}
+    var dir=(xfT>=startXf)?1:-1,H=pet.offsetHeight;
+    var dist=Math.abs(xfT-startXf)+Math.abs(dT-startD)*1.2;
+    var dur=Math.max(1500,dist*2200)*(s.calm?1.3:1);
+    pet.classList.add("run");
+    tween(dur,function(u){
+      var d,xf;
+      if(style==="uturn"){var ext=(startXf>=0?1:-1)*0.95;if(u<0.5){var a=u/0.5;xf=startXf+(ext-startXf)*a;d=startD+(dT-startD)*a*0.5;}else{var b=(u-0.5)/0.5;xf=ext+(xfT-ext)*b;d=startD+(dT-startD)*(0.5+0.5*b);}}
+      else{d=startD+(dT-startD)*u;xf=startXf+(xfT-startXf)*u;}
+      var pp=depthXY(d,xf),x=pp.x,y=pp.y;
+      if(zig){x+=Math.sin(u*Math.PI*zig*2)*(rng()*0.13)*(1-0.4*d);y-=Math.abs(Math.sin(u*Math.PI*zig))*(H*0.07*(1-0.4*d));}
+      if(style==="arc")y-=Math.sin(Math.PI*u)*(H*0.13);
+      setT(x,y,pp.k,dir*6*(1-d*0.5),0);
+    },function(){
+      pet.classList.remove("run");var pf=depthXY(dT,xfT);setT(pf.x,pf.y,pf.k,0,160);
+      mv.d=dT;mv.xf=xfT;mv.x=pf.x;mv.depthActive=true;fin(120);
+    });
+  }
+  else if(name==="jumpz"){
+    var mDj=maxDepth(),nj=2+Math.floor(Math.random()*2),ij=0;
+    if(!wasDepth){mv.d=0;mv.xf=Math.max(-1,Math.min(1,mv.x/(rng()||1)));}
+    function hopz(){
+      if(ij>=nj){var pe=depthXY(mv.d,mv.xf);setT(pe.x,pe.y,pe.k,0,160);mv.depthActive=true;fin(120);return;}
+      var cur=depthXY(mv.d||0,mv.xf||0),dT2=Math.random()*mDj,xf2=(Math.random()*2-1)*(1-0.3*dT2),tg=depthXY(dT2,xf2),Hj=pet.offsetHeight;
+      var durj=560*(s.calm?1.3:1);pet.classList.add("run");
+      tween(durj,function(u){var x=cur.x+(tg.x-cur.x)*u,y=cur.y+(tg.y-cur.y)*u-Math.sin(Math.PI*u)*Hj*0.3,k=cur.k+(tg.k-cur.k)*u;setT(x,y,k,0,0);},
+        function(){pet.classList.remove("run");mv.d=dT2;mv.xf=xf2;mv.x=tg.x;setT(tg.x,tg.y,tg.k,0,0);ij++;setTimeout(hopz,150);});
+    }
+    hopz();
+  }
   else{anim("hop",500);setTimeout(function(){anim("hop",500);},540);fin(1100);}
   return true;
 }
@@ -1372,8 +1413,8 @@ function autoMove(){
   var st=stage(),list;
   if(isWilt())list=["sit","sit","toddle","look"];
   else if(mv.quiet>Date.now()||quietMorning())list=["sit","look","sit"];
-  else if(s.calm||mv.tired>Date.now()||document.activeElement===$("msg"))list=st===0?["toddle","toddle","toddle","look","look","hop2","wiggle"]:["walk","walk","walk","look","look","hop2","close","yawn","wiggle"];
-  else{list=st===0?["toddle","toddle","toddle","roll","look","hop2","close","wiggle","spiral"]:["walk","walk","run","run","roll","spiral","hop2","close","far","spin","look","wiggle"];if(st>=2)list.push("peek");}
+  else if(s.calm||mv.tired>Date.now()||document.activeElement===$("msg"))list=st===0?["toddle","roam","toddle","look","hop2","wiggle"]:["roam","roam","walk","look","hop2","close","yawn","wiggle"];
+  else{list=st===0?["toddle","roam","roam","roll","look","hop2","jumpz","wiggle","spiral"]:["roam","roam","roam","jumpz","run","roll","spiral","hop2","close","far","spin","look","wiggle"];if(st>=2)list.push("peek");}
   var tkr=todayKey(),rc=s.done["ride"+tkr]||0;
   if(rc<2&&!isWilt()&&!curForm){
     if(s.age>=9&&!s.calm&&Math.random()<0.003){s.done["ride"+tkr]=rc+1;save();ride("bike");return;}
@@ -1388,7 +1429,7 @@ setInterval(autoMove,700);
 function play(){
   if(s.phase!=="born")return;
   if(asleep){wake();return;}
-  var list=stage()===0?["toddle","roll","spiral","hop2","close","peek"]:["run","roll","spiral","far","close","spin","peek"];
+  var list=stage()===0?["toddle","roam","roll","spiral","hop2","jumpz","peek"]:["roam","jumpz","run","roll","spiral","far","close","spin","peek"];
   if(act(pick(list)))petPoint();
 }
 
