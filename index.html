@@ -2555,7 +2555,7 @@ function zukanSheet(){
 }
 
 /* ---------- sheets ---------- */
-function openSheet(html){$("card").innerHTML=html;$("sheet").classList.remove("hide");$("card").scrollTop=0;}
+function openSheet(html){var wasOpen=!$("sheet").classList.contains("hide"),y=wasOpen?$("card").scrollTop:0;$("card").innerHTML=html;$("sheet").classList.remove("hide");$("card").scrollTop=y;}
 function closeSheet(){if(sheetLocked)return;$("sheet").classList.add("hide");$("card").innerHTML="";}
 function bday(o){return o.m+"月"+o.d+"日";}
 var resetAsk=false;
