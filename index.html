@@ -408,6 +408,17 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 .xglass svg,.xcake svg{width:100%;height:100%;display:block}
 .xcake{position:absolute;z-index:6;width:40px;height:34px;pointer-events:none}
 .app.paused .xsnow i{animation-play-state:paused}
+.evprop{position:absolute;z-index:6;pointer-events:none}
+.evprop svg{width:100%;height:100%;display:block;overflow:visible}
+.evkimono{left:33%;bottom:6%;width:36%;height:48%}
+.osho-deco{position:absolute;inset:0;z-index:1;pointer-events:none;display:none}
+.room.osho .osho-deco{display:block}
+.room.osho .sky{background:linear-gradient(#FDE7C7,#EAF3FF)}
+.osho-kado{position:absolute;bottom:2px;width:46px;height:40%}
+.osho-kado.l{left:2%}.osho-kado.r{right:2%}
+.osho-kado svg,.osho-mochi svg,.osho-shime svg{width:100%;height:100%;display:block}
+.osho-mochi{position:absolute;right:30%;bottom:6px;width:30px;height:38px}
+.osho-shime{position:absolute;left:50%;top:4px;width:60px;height:26px;margin-left:-30px}
 .cm-sign{position:absolute;right:5%;top:2px;z-index:6;background:#F3E3C2;border:2px solid #9A6B2E;border-radius:4px;color:#6A3E12;font-weight:700;font-size:12px;padding:2px 8px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
 .cm-peek{position:absolute;right:12%;top:40%;width:44px;height:44px;z-index:4;opacity:0;transform:translateY(-12px);transition:opacity .3s ease,transform .3s ease}
 .cm-peek.on{opacity:1;transform:translateY(0)}
@@ -545,7 +556,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 "use strict";
 var KEY="chamagon_v1";
 var TESTMODE=!/github\.io$/.test(location.hostname)||/[?&]test=1/.test(location.search);
-var DEF={v:1,phase:"egg",egg:0,name:"ちゃまごん",born:0,pts:0,age:0,fs:1,me:null,people:[],talk:0,pet:0,typed:0,askMe:0,askP:0,nextMeAsk:3,nextPAsk:0,done:{},last:0,pid:1,calm:true,mem:{},wx:null,fr:{names:{},lastDay:0,last:""},care:{t:0,water:0},cnt:{talk:0,pet:0,play:0},omi:null,garden:[],memos:[],mid:1,wish:{p:[],on:{},lp:0,ann:0},seen:{},fseen:{},fday:{d:0,c:0},luckyDay:0,used:{},daily:{d:0,n:0,closed:0},gd:0,gdl:0,meals:{b:8,l:12,s:15,d:18,n:21,nOn:0},hourly:0,lastHour:0,accDay:0,sibs:{rin:{phase:"none"},cat:{phase:"none"}},ctry:{},goto:{},goIdx:0,goDay:0,goStarted:0,lastFlagV:0,hatDay:null,story:{i:0,d:0,tree:""},voice:0,note:[],cm:{d:0,n:0,last:""},taught:{},use:{opens:0,days:0,last:0,dlast:0},feel:{d:0,log:[]},xmasG:0};
+var DEF={v:1,phase:"egg",egg:0,name:"ちゃまごん",born:0,pts:0,age:0,fs:1,me:null,people:[],talk:0,pet:0,typed:0,askMe:0,askP:0,nextMeAsk:3,nextPAsk:0,done:{},last:0,pid:1,calm:true,mem:{},wx:null,fr:{names:{},lastDay:0,last:""},care:{t:0,water:0},cnt:{talk:0,pet:0,play:0},omi:null,garden:[],memos:[],mid:1,wish:{p:[],on:{},lp:0,ann:0},seen:{},fseen:{},fday:{d:0,c:0},luckyDay:0,used:{},daily:{d:0,n:0,closed:0},gd:0,gdl:0,meals:{b:8,l:12,s:15,d:18,n:21,nOn:0},hourly:0,lastHour:0,accDay:0,sibs:{rin:{phase:"none"},cat:{phase:"none"}},ctry:{},goto:{},goIdx:0,goDay:0,goStarted:0,lastFlagV:0,hatDay:null,story:{i:0,d:0,tree:""},voice:0,note:[],cm:{d:0,n:0,last:""},taught:{},use:{opens:0,days:0,last:0,dlast:0},feel:{d:0,log:[]},xmasG:0,evG:""};
 var s=load();
 function load(){
   var o={};
@@ -705,7 +716,7 @@ function applyFs(){var c=document.documentElement.classList;c.remove("fs0","fs1"
 var timeOverride=null;
 function timeOfDay(){if(timeOverride)return timeOverride;var h=new Date().getHours();return h>=5&&h<10?"morning":h>=10&&h<16?"day":h>=16&&h<19?"evening":"night";}
 function wxNow(){return s.wx&&s.wx.day===todayKey()?s.wx.v:"sun";}
-function applyScene(){var tm=timeOfDay(),r=$("room");r.setAttribute("data-time",tm);r.setAttribute("data-wx",wxNow());document.documentElement.classList.toggle("night",tm==="night");if(typeof xmasOn==="function"){ensureXmasDeco();r.classList.toggle("xmas",xmasOn());}}
+function applyScene(){var tm=timeOfDay(),r=$("room");r.setAttribute("data-time",tm);r.setAttribute("data-wx",wxNow());document.documentElement.classList.toggle("night",tm==="night");if(typeof xmasOn==="function"){ensureXmasDeco();r.classList.toggle("xmas",xmasOn());}if(typeof curEvent==="function"){ensureOshoDeco();r.classList.toggle("osho",curEvent()==="oshogatsu");}}
 function setWx(v){if(v==="rain"&&s.care)s.care.water=Date.now();s.wx={v:v,day:todayKey()};save();applyScene();}
 (function(){var h="";for(var i=0;i<16;i++)h+='<i style="left:'+(3+Math.random()*94).toFixed(1)+'%;animation-delay:-'+(Math.random()*1.5).toFixed(2)+'s;animation-duration:'+(1.2+Math.random()*0.7).toFixed(2)+'s"></i>';$("rain").innerHTML=h;})();
 setInterval(function(){applyScene();if(typeof renderGarden==="function")renderGarden();},60000);
@@ -935,6 +946,7 @@ function startSession(){
   buildSibs();
   queue.push(greetingNode());
   if(typeof xmasOn==="function"&&xmasOn()&&s.xmasG!==tk){queue.unshift(xmasGreetNode());}
+  else if(typeof curEvent==="function"){var _ev=curEvent();if(_ev&&s.evG!==_ev+tk){var _gn=eventGreetNode(_ev);if(_gn)queue.unshift(_gn);}}
   evq=[];th=null;resting=false;
   var cnode=countryNode();if(cnode)evq.push(cnode);
   gardenNodes().forEach(function(n){evq.push(n);});
@@ -2584,7 +2596,7 @@ function settings(){
     var FL=(s.feel&&s.feel.log)||[],fc={'たのしい':0,'ふつう':0,'つまらない':0};FL.forEach(function(e){if(fc[e.f]!=null)fc[e.f]++;});
     if(FL.length)h+='<p>きもち … たのしい '+fc['たのしい']+' ・ ふつう '+fc['ふつう']+' ・ つまらない '+fc['つまらない']+'</p>';
     h+='<h3>なおすノート</h3><button type="button" class="btn wide" data-act="noteview">ノートを みる ('+((s.note||[]).length)+')</button><p class="note">ちゃまごんの へんじが へんだった ときは、へやの ひだりしたの まるい ボタンを おしてね。あとで ここで 見かえせます。</p>';
-    if(TESTMODE){h+='<h3>確認用</h3><button type="button" class="btn wide" data-act="d1">1日 すすめる</button><button type="button" class="btn wide" data-act="d14">2週間 すすめる</button><button type="button" class="btn wide" data-act="eggt">たまごの じかんを すすめる</button><button type="button" class="btn wide" data-act="rbike">バイクに のせる</button><button type="button" class="btn wide" data-act="rcart">リアカーに のせる</button><button type="button" class="btn wide" data-act="cmtest">出張買取CM を みる</button><button type="button" class="btn wide" data-act="xmastest">クリスマスを みる(ON/OFF)</button><button type="button" class="btn wide" data-act="frtest">おともだちを よぶ</button><button type="button" class="btn wide" data-act="wanttest">おねがいを ださせる</button><button type="button" class="btn wide" data-act="htest">へんしん させる</button><button type="button" class="btn wide" data-act="gtest">きんいろに へんしん させる</button><button type="button" class="btn wide" data-act="flowtest">おはなを 1日 そだてる</button><button type="button" class="btn wide" data-act="wishtest">おねがいを すぐ まとめる</button><button type="button" class="btn wide" data-act="wilt">しおれさせる(半日 ほうっておいた ことに する)</button><div class="row">';
+    if(TESTMODE){h+='<h3>確認用</h3><button type="button" class="btn wide" data-act="d1">1日 すすめる</button><button type="button" class="btn wide" data-act="d14">2週間 すすめる</button><button type="button" class="btn wide" data-act="eggt">たまごの じかんを すすめる</button><button type="button" class="btn wide" data-act="rbike">バイクに のせる</button><button type="button" class="btn wide" data-act="rcart">リアカーに のせる</button><button type="button" class="btn wide" data-act="cmtest">出張買取CM を みる</button><button type="button" class="btn wide" data-act="xmastest">クリスマスを みる(ON/OFF)</button><button type="button" class="btn wide" data-act="evt" data-v="bonenkai">忘年会を みる</button><button type="button" class="btn wide" data-act="evt" data-v="omisoka">大晦日・紅白を みる</button><button type="button" class="btn wide" data-act="evt" data-v="oshogatsu">お正月を みる</button><button type="button" class="btn wide" data-act="evt" data-v="seijin">成人の日を みる</button><button type="button" class="btn wide" data-act="evoff">イベント OFF</button><button type="button" class="btn wide" data-act="frtest">おともだちを よぶ</button><button type="button" class="btn wide" data-act="wanttest">おねがいを ださせる</button><button type="button" class="btn wide" data-act="htest">へんしん させる</button><button type="button" class="btn wide" data-act="gtest">きんいろに へんしん させる</button><button type="button" class="btn wide" data-act="flowtest">おはなを 1日 そだてる</button><button type="button" class="btn wide" data-act="wishtest">おねがいを すぐ まとめる</button><button type="button" class="btn wide" data-act="wilt">しおれさせる(半日 ほうっておいた ことに する)</button><div class="row">';
     [["morning","朝"],["day","昼"],["evening","夕方"],["night","夜"],["","時計どおり"]].forEach(function(o){h+='<button type="button" class="btn'+((timeOverride||"")===o[0]?' on':'')+'" data-act="tm" data-v="'+o[0]+'">'+o[1]+'</button>';});
     h+='</div><p class="note">動きや 背景を 確かめるための ボタンです。お渡しする前に消します。</p>';}
   }
@@ -2716,6 +2728,8 @@ document.addEventListener("click",function(e){
   else if(a==="noteclear2"){s.note=[];save();noteView();}
   else if(a==="cmtest"){closeSheet();if(mv.busy)mv.pending=function(){cmShow(v||null);};else cmShow(v||null);}
   else if(a==="xmastest"){xmasForce=!xmasForce;applyScene();renderTop();closeSheet();if(xmasForce){setFace("happy",1500);xmasToast();}}
+  else if(a==="evt"){forcedEvent=v;applyScene();renderTop();closeSheet();var gn=eventGreetNode(v);if(gn){queue.unshift(gn);if(mode!=="reply"&&!speaking)next();}}
+  else if(a==="evoff"){forcedEvent="";xmasForce=false;applyScene();renderTop();closeSheet();}
   else if(a==="fs"){s.fs=parseInt(v,10);save();applyFs();settings();}
   else if(a==="rename"){var t=$("renameField").value.trim();if(t){s.name=t;save();renderTop();}settings();}
   else if(a==="addme")openPicker("me","settings");
@@ -3190,6 +3204,13 @@ var CM_ITEMS={
  xsack:'<svg viewBox="0 0 48 48"><path d="M10 20 Q24 10 38 20 Q44 44 24 46 Q4 44 10 20Z" fill="#C0392B" stroke="#902A20" stroke-width="2"/><path d="M14 18 Q24 12 34 18" fill="none" stroke="#fff" stroke-width="3"/><rect x="28" y="5" width="14" height="14" rx="2" fill="#2E8B57"/><path d="M35 5 V19 M28 12 H42" stroke="#FFD23F" stroke-width="2"/></svg>',
  cake:'<svg viewBox="0 0 40 34"><rect x="5" y="16" width="30" height="14" rx="2" fill="#F6D7B0"/><path d="M5 20 Q12 26 20 20 T35 20 V30 H5 Z" fill="#E05A7A"/><rect x="6" y="12" width="28" height="5" fill="#FFF3E0"/><circle cx="12" cy="10" r="2.5" fill="#E05A7A"/><circle cx="20" cy="9" r="2.5" fill="#E05A7A"/><circle cx="28" cy="10" r="2.5" fill="#E05A7A"/><rect x="19" y="3" width="2" height="6" fill="#F2B632"/></svg>',
  present:'<svg viewBox="0 0 36 34"><rect x="4" y="12" width="28" height="20" rx="2" fill="#2E8B57"/><rect x="15" y="12" width="6" height="20" fill="#FFD23F"/><rect x="4" y="18" width="28" height="5" fill="#FFD23F"/><path d="M18 12 Q10 2 8 10 Q14 11 18 12 Q22 11 28 10 Q26 2 18 12Z" fill="#E05A7A"/></svg>',
+ soba:'<svg viewBox="0 0 44 36"><path d="M4 16 H40 Q38 32 22 32 Q6 32 4 16Z" fill="#C8763A" stroke="#8E5428" stroke-width="2"/><ellipse cx="22" cy="16" rx="18" ry="5" fill="#E7C89A"/><path d="M10 15 Q14 8 18 15 M20 15 Q24 7 28 15 M30 15 Q33 9 36 15" fill="none" stroke="#C9A24A" stroke-width="2"/><path d="M26 4 L40 12 M30 2 L44 10" stroke="#8E6646" stroke-width="2" stroke-linecap="round"/></svg>',
+ kadomatsu:'<svg viewBox="0 0 30 44"><path d="M8 15 L12 2 L15 15Z" fill="#5E9E5E"/><path d="M13 15 L17 5 L20 15Z" fill="#6FB06F"/><path d="M17 15 L21 3 L23 16Z" fill="#5E9E5E"/><rect x="7" y="15" width="16" height="23" rx="2" fill="#C9A86A" stroke="#9A7E46" stroke-width="1.5"/><path d="M11 15 V38 M15 15 V38 M19 15 V38" stroke="#8E6E3E" stroke-width="1"/><rect x="5" y="25" width="20" height="5" fill="#2B2B2B"/></svg>',
+ hinode:'<svg viewBox="0 0 60 40"><circle cx="30" cy="26" r="13" fill="#FF7B4F"/><g stroke="#FFC24A" stroke-width="2.5" stroke-linecap="round"><path d="M30 2 V10 M14 8 L18 14 M46 8 L42 14 M6 24 H12 M48 24 H54"/></g><path d="M0 34 H60" stroke="#8FC1F5" stroke-width="4"/></svg>',
+ pochi:'<svg viewBox="0 0 26 34"><rect x="3" y="3" width="20" height="28" rx="2" fill="#E04848" stroke="#B02A2A" stroke-width="1.5"/><circle cx="13" cy="13" r="5" fill="#fff"/><path d="M13 10 l1.2 2.6 2.8 .3 -2.1 1.9 .6 2.8 -2.5 -1.5 -2.5 1.5 .6 -2.8 -2.1 -1.9 2.8 -.3Z" fill="#E04848"/></svg>',
+ tako:'<svg viewBox="0 0 34 46"><path d="M17 2 L30 15 L17 28 L4 15Z" fill="#E04848" stroke="#B02A2A" stroke-width="1.5"/><path d="M17 2 V28 M4 15 H30" stroke="#fff" stroke-width="1.5"/><path d="M17 28 Q13 34 18 38 Q13 42 18 46" fill="none" stroke="#C9A06A" stroke-width="2"/></svg>',
+ mic:'<svg viewBox="0 0 22 44"><rect x="6" y="2" width="10" height="20" rx="5" fill="#444"/><rect x="6" y="6" width="10" height="3" fill="#777"/><rect x="6" y="11" width="10" height="3" fill="#777"/><path d="M11 22 V38" stroke="#888" stroke-width="3"/><rect x="5" y="38" width="12" height="4" rx="2" fill="#555"/></svg>',
+ note:'<svg viewBox="0 0 24 24"><path d="M9 4 L19 2 V15" fill="none" stroke="#5566aa" stroke-width="2.5"/><circle cx="7" cy="17" r="3.5" fill="#5566aa"/><circle cx="17" cy="15" r="3.5" fill="#5566aa"/></svg>',
  coin1:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FFD23F" stroke="#D99B00" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#E0A400" stroke-width="1.5"/></svg>',
  koban:'<svg viewBox="0 0 48 34"><ellipse cx="17" cy="21" rx="13" ry="9" fill="#FFD23F" stroke="#D99B00" stroke-width="2"/><ellipse cx="31" cy="14" rx="13" ry="9" fill="#FFD23F" stroke="#D99B00" stroke-width="2"/><ellipse cx="31" cy="14" rx="9" ry="5.5" fill="none" stroke="#E0A400" stroke-width="1"/></svg>',
  moneybag:'<svg viewBox="0 0 40 44"><path d="M12 12 q8 -6 16 0 l-3 5 h-10z" fill="#C9A23A"/><path d="M8 18 q12 -8 24 0 q7 22 -12 24 q-19 -2 -12 -24z" fill="#D9B24A" stroke="#A8862A" stroke-width="2"/><text x="20" y="36" font-size="15" text-anchor="middle" fill="#7A5E14" font-weight="700">\u00a5</text></svg>',
@@ -3470,6 +3491,82 @@ function xmasToast(){
   react(say(xmasEve()?R("メリークリスマス! ケーキと ワインで かんぱーい!","メリークリスマス。ケーキとワインで乾杯!"):R("メリークリスマス! かんぱーい!","メリークリスマス。乾杯!")));
   if(s.voice&&typeof speakLine==="function")speakLine("メリークリスマス。かんぱーい");
   setTimeout(function(){if(g.parentNode)g.parentNode.removeChild(g);if(cake&&cake.parentNode)cake.parentNode.removeChild(cake);},2600);
+}
+
+
+/* ===== 季節イベント(忘年会・大晦日/紅白・お正月・成人の日) ===== */
+var forcedEvent="";
+function seijinMon(y){var f=new Date(y,0,1),dow=f.getDay(),off=(8-dow)%7;return 1+off+7;}
+function curEvent(){
+  if(forcedEvent)return forcedEvent;
+  var d=new Date(),m=d.getMonth(),day=d.getDate();
+  if(m===11&&day>=26&&day<=30)return "bonenkai";
+  if(m===11&&day===31)return "omisoka";
+  if(m===0&&day>=1&&day<=3)return "oshogatsu";
+  if(m===0){var sm=seijinMon(d.getFullYear());if(day>=sm-1&&day<=sm+1)return "seijin";}
+  return "";
+}
+var OSHO_KADO='<svg viewBox="0 0 46 60"><path d="M12 24 L18 4 L22 24Z" fill="#5E9E5E"/><path d="M20 24 L26 7 L31 24Z" fill="#6FB06F"/><path d="M28 24 L34 5 L37 26Z" fill="#5E9E5E"/><rect x="10" y="24" width="26" height="34" rx="3" fill="#C9A86A" stroke="#9A7E46" stroke-width="2"/><path d="M16 24 V58 M23 24 V58 M30 24 V58" stroke="#8E6E3E" stroke-width="1.5"/><rect x="7" y="40" width="32" height="7" fill="#2B2B2B"/></svg>';
+var OSHO_MOCHI='<svg viewBox="0 0 40 50"><ellipse cx="20" cy="40" rx="16" ry="8" fill="#FFF" stroke="#DDD" stroke-width="1.5"/><ellipse cx="20" cy="29" rx="12" ry="7" fill="#FFF" stroke="#DDD" stroke-width="1.5"/><circle cx="20" cy="17" r="7" fill="#F2A24A"/><path d="M20 10 q0 -5 4 -6" stroke="#3C8A3C" stroke-width="2" fill="none"/></svg>';
+var OSHO_SHIME='<svg viewBox="0 0 60 26"><ellipse cx="30" cy="12" rx="22" ry="8" fill="none" stroke="#C9A24A" stroke-width="5"/><path d="M22 18 l-2 7 M30 20 l0 6 M38 18 l2 7" stroke="#fff" stroke-width="2"/><circle cx="30" cy="12" r="3" fill="#E04848"/><path d="M26 6 Q30 -2 34 6" fill="#E04848"/></svg>';
+function ensureOshoDeco(){
+  var r=$("room");if(!r||document.getElementById("oshoDeco"))return;
+  var d=document.createElement("div");d.id="oshoDeco";d.className="osho-deco";
+  d.innerHTML='<div class="osho-kado l">'+OSHO_KADO+'</div><div class="osho-kado r">'+OSHO_KADO+'</div><div class="osho-mochi">'+OSHO_MOCHI+'</div><div class="osho-shime">'+OSHO_SHIME+'</div>';
+  r.insertBefore(d,r.firstChild.nextSibling);
+}
+function evScene(opts){
+  var r=$("room");if(!r)return;
+  setFace("happy",opts.face||2400);anim("hop",500);if(opts.hearts!==false)hearts(2);
+  var els=[];
+  (opts.props||[]).forEach(function(pp){var e=document.createElement("div");e.className="evprop";e.style.cssText=pp[1];e.innerHTML=CM_ITEMS[pp[0]];r.appendChild(e);els.push(e);});
+  if(opts.kimono){var k=document.createElement("div");k.className="evprop evkimono";k.innerHTML=CM_ITEMS.kimono;r.appendChild(k);els.push(k);}
+  if(opts.confetti&&typeof confetti==="function")confetti();
+  if(opts.line)react(say(opts.line));
+  if(opts.voice&&s.voice&&typeof speakLine==="function")speakLine(opts.voice);
+  setTimeout(function(){els.forEach(function(e){if(e.parentNode)e.parentNode.removeChild(e);});},opts.ms||2800);
+}
+function bonenToast(){evScene({props:[["wine","left:56%;bottom:34%;width:12%;height:30%"]],line:R("ことしも おつかれさま! かんぱーい!","今年もお疲れさまでした。乾杯!"),voice:"ことしも おつかれさま。かんぱい",confetti:true});}
+function sobaScene(){evScene({props:[["soba","left:52%;bottom:28%;width:22%;height:24%"]],line:R("としこしそば、ずるずる〜! ことしも ありがとう","年越しそばです。今年もありがとうございました"),voice:"としこしそば。ずるずる"});}
+function kaneScene(){evScene({props:[],line:R("ゴーン… じょやの かね だね。108かい なるんだって","除夜の鐘ですね。108回鳴るそうです"),voice:"ゴーン。じょやのかね",face:3000});}
+function kohakuScene(){
+  var r=$("room"),ban=document.createElement("div");ban.className="evprop";ban.style.cssText="left:0;top:7%;width:100%;height:10px";
+  ban.innerHTML='<div style="display:flex;height:100%"><div style="flex:1;background:#E0556E"></div><div style="flex:1;background:#fff;border:1px solid #eee"></div></div>';r.appendChild(ban);
+  evScene({props:[["mic","left:56%;bottom:33%;width:11%;height:24%"],["note","left:30%;bottom:48%;width:9%;height:13%"],["note","left:66%;bottom:52%;width:8%;height:11%"]],line:R("こうはく うたがっせん〜! あか? しろ? どっち おうえん する?","紅白歌合戦! 赤組と白組、どちらを応援しますか"),voice:"こうはく うたがっせん",ms:3000});
+  setTimeout(function(){if(ban.parentNode)ban.parentNode.removeChild(ban);},3000);
+}
+function countdownScene(){
+  var r=$("room");setFace("happy",5000);
+  var z=document.createElement("div");z.className="cm-zoon";z.style.top="28%";z.style.fontSize="3rem";z.style.color="var(--blush)";r.appendChild(z);
+  var n=["3","2","1","あけまして おめでとう!"],i=0;
+  if(s.voice&&typeof speakLine==="function")speakLine("3。2。1。あけまして おめでとう");
+  (function step(){
+    if(i>=n.length){if(z.parentNode)z.parentNode.removeChild(z);return;}
+    z.textContent=n[i];
+    if(i===3){z.style.fontSize="1.5rem";if(typeof confetti==="function")confetti();hearts(4);react(say(R("ことしも よろしくね!","今年もよろしくお願いします")));}
+    i++;setTimeout(step,i<=3?900:2000);
+  })();
+}
+function oshodamaScene(){evScene({props:[["pochi","left:54%;bottom:32%;width:11%;height:26%"]],line:R("はい、おとしだま! たいせつに つかってね","はい、お年玉です。大切に使ってくださいね"),voice:"おとしだま",confetti:true});}
+function takoScene(){evScene({props:[["tako","left:60%;bottom:40%;width:16%;height:30%"]],line:R("たこあげ しよう! たかく あがれ〜!","凧あげをしましょう。高く上がれ!"),voice:"たこあげ。たかく あがれ"});}
+function hakamaScene(){evScene({kimono:true,props:[],line:R("せいじんの ひ、おめでとう! すてきな おとなに なってね","成人の日、おめでとうございます。素敵な大人になってくださいね"),voice:"せいじんの ひ、おめでとう",confetti:true,face:3000});}
+function eventGreetNode(ev){
+  var mark=function(){s.evG=ev+todayKey();save();};
+  if(ev==="bonenkai")return {fx:true,onShow:mark,text:R("ことしも おつかれさま! ぼうねんかい しよう!","今年もお疲れさまでした。忘年会をしましょう"),ch:[
+    ["かんぱーい!",R("かんぱーい! いい いちねん だったね","乾杯! 良い一年でしたね"),function(){bonenToast();}],
+    ["ことし たのしかった",R("うん! らいねんも いっぱい あそぼうね","はい。来年もたくさん過ごしましょうね"),null]]};
+  if(ev==="omisoka")return {fx:true,onShow:mark,text:R("おおみそか だね! ことしも ありがとう。なに する?","大晦日ですね。今年もありがとうございました。何をしましょう"),ch:[
+    ["としこしそば",R("ずるずる〜!","いただきましょう"),function(){sobaScene();}],
+    ["こうはく みる!",R("わくわく!","楽しみですね"),function(){kohakuScene();}],
+    ["カウントダウン!",R("いくよ〜!","はい、いきましょう"),function(){countdownScene();}]]};
+  if(ev==="oshogatsu")return {fx:true,onShow:mark,text:R("あけまして おめでとう! ことしも よろしくね!","あけましておめでとうございます。今年もよろしくお願いします"),ch:[
+    ["おめでとう",R("えへへ、うれしい! いい としに なあれ","ありがとうございます。良い年になりますように"),function(){if(typeof confetti==="function")confetti();}],
+    ["おとしだま?",R("ふふ、はい どうぞ!","はい、どうぞ"),function(){oshodamaScene();}],
+    ["たこあげ しよう",R("やった! あそぼ!","いきましょう"),function(){takoScene();}]]};
+  if(ev==="seijin")return {fx:true,onShow:mark,text:R("きょうは せいじんの ひ! おとなの なかまいり、おめでとう!","今日は成人の日ですね。大人の仲間入り、おめでとうございます"),ch:[
+    ["おめでとう",R("すてきな おとなに なってね!","素敵な大人になってくださいね"),function(){hakamaScene();}],
+    ["ありがとう",R("えへへ、こちらこそ!","こちらこそ、ありがとうございます"),null]]};
+  return null;
 }
 
 boot();
