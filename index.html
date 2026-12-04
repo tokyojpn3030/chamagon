@@ -383,8 +383,8 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 .cm-actor.flip .cm-figs{transform:scaleX(-1)}
 @keyframes cmshiver{0%,100%{transform:translateX(0)}50%{transform:translateX(-3px)}}
 @keyframes cmsway{from{transform:rotate(-4deg) translateY(1px)}to{transform:rotate(4deg) translateY(-3px)}}
-.reportbtn{position:absolute;left:8px;bottom:64px;z-index:4;width:30px;height:30px;padding:0;border-radius:50%;background:rgba(255,255,255,.5);border:1.5px solid rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;color:#7a7f89}
-.reportbtn svg{width:17px;height:17px}
+.reportbtn{position:absolute;left:8px;bottom:64px;z-index:4;padding:5px 10px;border-radius:14px;background:rgba(255,255,255,.75);border:1.5px solid rgba(0,0,0,.14);display:flex;align-items:center;gap:4px;color:#6a6f7a;font-size:.78rem;font-weight:700;line-height:1}
+.reportbtn svg{width:14px;height:14px;flex:none}
 .obj.hint{animation:objhint 1s ease-in-out infinite}
 @keyframes objhint{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
 .want.hint{white-space:normal;max-width:62%;line-height:1.3;align-items:flex-start}
@@ -555,7 +555,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-04 版G-報告おくり";
+var APP_VER="2026-12-04 版G2-報告おくり";
 var ADMIN=/[?&]admin=1/.test(location.search);
 var TESTMODE=!/github\.io$/.test(location.hostname)||/[?&]test=1/.test(location.search);
 var DEF={v:1,phase:"egg",egg:0,name:"ちゃまごん",born:0,pts:0,age:0,fs:1,me:null,people:[],talk:0,pet:0,typed:0,askMe:0,askP:0,nextMeAsk:3,nextPAsk:0,done:{},last:0,pid:1,calm:true,mem:{},wx:null,fr:{names:{},lastDay:0,last:""},care:{t:0,water:0},cnt:{talk:0,pet:0,play:0},omi:null,garden:[],memos:[],mid:1,wish:{p:[],on:{},lp:0,ann:0},seen:{},fseen:{},fday:{d:0,c:0},luckyDay:0,used:{},daily:{d:0,n:0,closed:0},gd:0,gdl:0,meals:{b:8,l:12,s:15,d:18,n:21,nOn:0},hourly:0,lastHour:0,accDay:0,sibs:{rin:{phase:"none"},cat:{phase:"none"}},ctry:{},goto:{},goIdx:0,goDay:0,goStarted:0,lastFlagV:0,hatDay:null,story:{i:0,d:0,tree:""},voice:0,note:[],cm:{d:0,n:0,last:""},taught:{},use:{opens:0,days:0,last:0,dlast:0},feel:{d:0,log:[]},xmasG:0,evG:"",share:0,sendWho:""};
@@ -3470,7 +3470,7 @@ function reportNow(){
 (function(){
   var r=$("room");if(!r||$("btnReport"))return;
   var b=document.createElement("button");b.type="button";b.id="btnReport";b.className="reportbtn";b.setAttribute("data-act","report");b.setAttribute("aria-label","いまの へんじが へんだったと きろくする");
-  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5 h13 a2 2 0 0 1 2 2 v7 a2 2 0 0 1 -2 2 H9 l-4 4 v-4 H4 a2 2 0 0 1 -2 -2 V7 a2 2 0 0 1 2 -2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10 h7 M8 13 h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5 h13 a2 2 0 0 1 2 2 v7 a2 2 0 0 1 -2 2 H9 l-4 4 v-4 H4 a2 2 0 0 1 -2 -2 V7 a2 2 0 0 1 2 -2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10 h7 M8 13 h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>おかしい会話を送る</span>';
   r.appendChild(b);
 })();
 
