@@ -385,6 +385,9 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 @keyframes cmsway{from{transform:rotate(-4deg) translateY(1px)}to{transform:rotate(4deg) translateY(-3px)}}
 .reportbar{display:flex;align-items:center;justify-content:center;gap:5px;margin:0 auto 8px;padding:6px 12px;border-radius:14px;background:var(--paper);border:1.5px dashed var(--line);color:#8a7f6a;font-size:.82rem;font-weight:700;line-height:1}
 .reportbar.hide{display:none}
+#tip{position:fixed;z-index:60;background:#333a44;color:#fff;font-size:.82rem;font-weight:600;line-height:1.35;padding:6px 10px;border-radius:10px;max-width:220px;pointer-events:none;opacity:0;transition:opacity .12s ease;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#tip.on{opacity:1}
+#tip::after{content:"";position:absolute;left:var(--ax,50%);top:100%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#333a44}
 .reportbar svg{width:15px;height:15px;flex:none}
 .obj.hint{animation:objhint 1s ease-in-out infinite}
 @keyframes objhint{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
@@ -447,9 +450,9 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 <div class="app" id="app">
   <header class="top">
     <div class="who"><b id="hName">たまご</b><span id="hSub">もうすぐ うまれます</span><span id="hDate" class="hdate"></span></div>
-    <button class="gear play careobj hide" type="button" data-act="ask" id="btnAsk">おねがい</button>
-    <button class="gear play careobj hide" type="button" data-act="menu" id="btnMenu">たのしみ</button>
-    <button class="gear" type="button" data-act="settings" id="btnSettings">設定</button>
+    <button class="gear play careobj hide" type="button" data-act="ask" id="btnAsk" data-tip="ちゃまごんの おねがいを 見ます">おねがい</button>
+    <button class="gear play careobj hide" type="button" data-act="menu" id="btnMenu" data-tip="おみくじ・うらない・へんしん などで あそびます">たのしみ</button>
+    <button class="gear" type="button" data-act="settings" id="btnSettings" data-tip="文字の大きさ・動き・こえ などを 変えられます">設定</button>
   </header>
   <div class="grow" id="grow"><span id="growLabel">つぎの おおきさまで</span><i><u id="growBar"></u></i></div>
 
@@ -470,9 +473,9 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
     <div class="friend sib" id="sib-cat" data-act="sibcat" aria-label="すえっこ"></div>
     <button type="button" class="segg hide" id="segg" data-act="segg" aria-label="たまご"></button>
     <button type="button" class="sunb careobj hide" data-act="sun" aria-label="おひさま"></button>
-    <button type="button" class="obj careobj hide" id="objCan" data-act="water" aria-label="おみずを あげる"><svg viewBox="0 0 48 48"><rect x="12" y="18" width="22" height="22" rx="5" fill="#7CA8E8"/><path d="M34 26 L44 16" stroke="#7CA8E8" stroke-width="5" stroke-linecap="round"/><path d="M12 22 Q2 28 12 36" fill="none" stroke="#5C8AD0" stroke-width="4" stroke-linecap="round"/><circle cx="23" cy="29" r="4" fill="#E6F4FF"/><rect x="12" y="18" width="22" height="22" rx="5" fill="url(#g3o)"/><ellipse cx="18" cy="23" rx="3" ry="5" fill="#fff" opacity=".55"/></svg></button>
-    <button type="button" class="obj careobj hide" id="ball" data-act="ball" aria-label="ボール"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#F7A8B8"/><path d="M5 16 Q22 26 39 16" fill="none" stroke="#fff" stroke-width="4"/><path d="M6 30 Q22 22 38 30" fill="none" stroke="#FFD76A" stroke-width="4"/><circle cx="22" cy="22" r="19" fill="url(#g3o)"/><ellipse cx="15" cy="13" rx="5" ry="3.2" fill="#fff" opacity=".7" transform="rotate(-30 15 13)"/></svg></button>
-    <button type="button" class="obj careobj hide" id="objBed" data-act="bed" aria-label="おふとん"><svg viewBox="0 0 64 48"><ellipse cx="32" cy="34" rx="30" ry="12" fill="#5FA57F"/><ellipse cx="32" cy="31" rx="30" ry="13" fill="#7CC79A"/><ellipse cx="32" cy="31" rx="30" ry="13" fill="url(#g3o)"/><path d="M8 33 Q32 38 56 33" fill="none" stroke="#5FA57F" stroke-width="2.5"/><ellipse cx="14" cy="26" rx="10" ry="6" fill="#FFF6E0"/><ellipse cx="14" cy="26" rx="10" ry="6" fill="url(#g3o)"/><ellipse cx="11" cy="24" rx="4" ry="1.8" fill="#fff" opacity=".8"/></svg></button>
+    <button type="button" class="obj careobj hide" id="objCan" data-act="water" aria-label="おみずを あげる" data-tip="じょうろ。おすと おみずを あげられます"><svg viewBox="0 0 48 48"><rect x="12" y="18" width="22" height="22" rx="5" fill="#7CA8E8"/><path d="M34 26 L44 16" stroke="#7CA8E8" stroke-width="5" stroke-linecap="round"/><path d="M12 22 Q2 28 12 36" fill="none" stroke="#5C8AD0" stroke-width="4" stroke-linecap="round"/><circle cx="23" cy="29" r="4" fill="#E6F4FF"/><rect x="12" y="18" width="22" height="22" rx="5" fill="url(#g3o)"/><ellipse cx="18" cy="23" rx="3" ry="5" fill="#fff" opacity=".55"/></svg></button>
+    <button type="button" class="obj careobj hide" id="ball" data-act="ball" aria-label="ボール" data-tip="ボール。おすと いっしょに あそべます"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#F7A8B8"/><path d="M5 16 Q22 26 39 16" fill="none" stroke="#fff" stroke-width="4"/><path d="M6 30 Q22 22 38 30" fill="none" stroke="#FFD76A" stroke-width="4"/><circle cx="22" cy="22" r="19" fill="url(#g3o)"/><ellipse cx="15" cy="13" rx="5" ry="3.2" fill="#fff" opacity=".7" transform="rotate(-30 15 13)"/></svg></button>
+    <button type="button" class="obj careobj hide" id="objBed" data-act="bed" aria-label="おふとん" data-tip="おふとん。おすと ねんね します"><svg viewBox="0 0 64 48"><ellipse cx="32" cy="34" rx="30" ry="12" fill="#5FA57F"/><ellipse cx="32" cy="31" rx="30" ry="13" fill="#7CC79A"/><ellipse cx="32" cy="31" rx="30" ry="13" fill="url(#g3o)"/><path d="M8 33 Q32 38 56 33" fill="none" stroke="#5FA57F" stroke-width="2.5"/><ellipse cx="14" cy="26" rx="10" ry="6" fill="#FFF6E0"/><ellipse cx="14" cy="26" rx="10" ry="6" fill="url(#g3o)"/><ellipse cx="11" cy="24" rx="4" ry="1.8" fill="#fff" opacity=".8"/></svg></button>
     <div class="want" id="want"></div>
     <div class="shower" id="shower"><b></b><i style="left:18px"></i><i style="left:38px;animation-delay:-.2s"></i><i style="left:58px;animation-delay:-.35s"></i><i style="left:74px;animation-delay:-.1s"></i></div>
     <div class="dim"></div>
@@ -540,12 +543,12 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
   </div>
 
   <section class="talk">
-    <button type="button" class="reportbar hide" id="btnReport" data-act="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5 h13 a2 2 0 0 1 2 2 v7 a2 2 0 0 1 -2 2 H9 l-4 4 v-4 H4 a2 2 0 0 1 -2 -2 V7 a2 2 0 0 1 2 -2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10 h7 M8 13 h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>おかしい会話を送る</span></button>
+    <button type="button" class="reportbar hide" id="btnReport" data-act="report" data-tip="ちゃまごんの返事が 合わないとき かんりしゃに 知らせます"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5 h13 a2 2 0 0 1 2 2 v7 a2 2 0 0 1 -2 2 H9 l-4 4 v-4 H4 a2 2 0 0 1 -2 -2 V7 a2 2 0 0 1 2 -2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10 h7 M8 13 h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>おかしい会話を送る</span></button>
     <div class="said" id="said"></div>
     <div class="choices" id="choices"></div>
     <form class="write hide" id="write" autocomplete="off">
       <input id="msg" type="text" inputmode="text" maxlength="60" placeholder="もじで おはなし する" aria-label="もじで おはなし する">
-      <button type="submit" id="btnSend">おくる</button>
+      <button type="submit" id="btnSend" data-tip="入力した文字や えらんだ返事を ちゃまごんに送ります">おくる</button>
     </form>
   </section>
 
@@ -557,7 +560,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-04 版G3-報告おくり";
+var APP_VER="2026-12-04 版H-説明";
 var ADMIN=/[?&]admin=1/.test(location.search);
 var TESTMODE=!/github\.io$/.test(location.hostname)||/[?&]test=1/.test(location.search);
 var DEF={v:1,phase:"egg",egg:0,name:"ちゃまごん",born:0,pts:0,age:0,fs:1,me:null,people:[],talk:0,pet:0,typed:0,askMe:0,askP:0,nextMeAsk:3,nextPAsk:0,done:{},last:0,pid:1,calm:true,mem:{},wx:null,fr:{names:{},lastDay:0,last:""},care:{t:0,water:0},cnt:{talk:0,pet:0,play:0},omi:null,garden:[],memos:[],mid:1,wish:{p:[],on:{},lp:0,ann:0},seen:{},fseen:{},fday:{d:0,c:0},luckyDay:0,used:{},daily:{d:0,n:0,closed:0},gd:0,gdl:0,meals:{b:8,l:12,s:15,d:18,n:21,nOn:0},hourly:0,lastHour:0,accDay:0,sibs:{rin:{phase:"none"},cat:{phase:"none"}},ctry:{},goto:{},goIdx:0,goDay:0,goStarted:0,lastFlagV:0,hatDay:null,story:{i:0,d:0,tree:""},voice:0,note:[],cm:{d:0,n:0,last:""},taught:{},use:{opens:0,days:0,last:0,dlast:0},feel:{d:0,log:[]},xmasG:0,evG:"",share:0,sendWho:""};
@@ -3669,6 +3672,32 @@ function adminRender(d){
   h+='<div class="row"><button type="button" class="btn" data-act="admin">さいしんに する</button><button type="button" class="btn" data-act="settings">もどる</button></div>';
   openSheet(h);
 }
+
+
+/* ===== ボタン説明(ホバー/フォーカスで ふきだし) ===== */
+(function(){
+  var tip=document.createElement("div");tip.id="tip";document.body.appendChild(tip);
+  var cur=null;
+  function show(el){
+    var t=el.getAttribute("data-tip");if(!t)return;cur=el;
+    tip.textContent=t;tip.classList.add("on");
+    var r=el.getBoundingClientRect(),tw;
+    tip.style.left="0px";tip.style.top="0px";
+    tw=tip.offsetWidth;var th=tip.offsetHeight;
+    var cx=r.left+r.width/2, x=Math.max(6,Math.min(window.innerWidth-tw-6, cx-tw/2));
+    var y=r.top-th-10;
+    if(y<4){y=r.bottom+10;tip.style.setProperty("--flip","1");}
+    tip.style.left=x+"px";tip.style.top=y+"px";
+    tip.style.setProperty("--ax",(cx-x)+"px");
+  }
+  function hide(){cur=null;tip.classList.remove("on");}
+  document.addEventListener("mouseover",function(e){var el=e.target.closest&&e.target.closest("[data-tip]");if(el&&el!==cur)show(el);});
+  document.addEventListener("mouseout",function(e){var el=e.target.closest&&e.target.closest("[data-tip]");if(el&&el===cur&&!el.contains(e.relatedTarget))hide();});
+  document.addEventListener("focusin",function(e){var el=e.target.closest&&e.target.closest("[data-tip]");if(el)show(el);});
+  document.addEventListener("focusout",hide);
+  document.addEventListener("click",function(e){if(cur)hide();},true);
+  var mb=$("btnMic");if(mb)mb.setAttribute("data-tip","こえで 文字を 入れます。もういちど おすと とまります");
+})();
 
 boot();
 })();
