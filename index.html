@@ -560,7 +560,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-04 版H-説明";
+var APP_VER="2026-12-04 版I-むちゃぶり";
 var ADMIN=/[?&]admin=1/.test(location.search);
 var TESTMODE=!/github\.io$/.test(location.hostname)||/[?&]test=1/.test(location.search);
 var DEF={v:1,phase:"egg",egg:0,name:"ちゃまごん",born:0,pts:0,age:0,fs:1,me:null,people:[],talk:0,pet:0,typed:0,askMe:0,askP:0,nextMeAsk:3,nextPAsk:0,done:{},last:0,pid:1,calm:true,mem:{},wx:null,fr:{names:{},lastDay:0,last:""},care:{t:0,water:0},cnt:{talk:0,pet:0,play:0},omi:null,garden:[],memos:[],mid:1,wish:{p:[],on:{},lp:0,ann:0},seen:{},fseen:{},fday:{d:0,c:0},luckyDay:0,used:{},daily:{d:0,n:0,closed:0},gd:0,gdl:0,meals:{b:8,l:12,s:15,d:18,n:21,nOn:0},hourly:0,lastHour:0,accDay:0,sibs:{rin:{phase:"none"},cat:{phase:"none"}},ctry:{},goto:{},goIdx:0,goDay:0,goStarted:0,lastFlagV:0,hatDay:null,story:{i:0,d:0,tree:""},voice:0,note:[],cm:{d:0,n:0,last:""},taught:{},use:{opens:0,days:0,last:0,dlast:0},feel:{d:0,log:[]},xmasG:0,evG:"",share:0,sendWho:""};
@@ -2651,7 +2651,7 @@ function settings(){
     h+='<div class="row">';WHO.forEach(function(w){h+='<button type="button" class="btn'+(s.sendWho===w[1]?' on':'')+'" data-act="sendwho" data-v="'+w[1]+'">'+w[0]+'</button>';});h+='</div>';
     h+='<div class="row"><button type="button" class="btn'+(s.share?' on':'')+'" data-act="share" data-v="1">おくる ON</button><button type="button" class="btn'+(!s.share?' on':'')+'" data-act="share" data-v="0">おくる OFF</button></div>';
     h+='<p class="note">'+(USAGE_URL?'':'※ まだ 送り先が せっていされていません。')+'</p>';
-    if(TESTMODE){h+='<h3>確認用</h3><button type="button" class="btn wide" data-act="d1">1日 すすめる</button><button type="button" class="btn wide" data-act="d14">2週間 すすめる</button><button type="button" class="btn wide" data-act="eggt">たまごの じかんを すすめる</button><button type="button" class="btn wide" data-act="rbike">バイクに のせる</button><button type="button" class="btn wide" data-act="rcart">リアカーに のせる</button><button type="button" class="btn wide" data-act="cmtest">出張買取CM を みる</button><button type="button" class="btn wide" data-act="xmastest">クリスマスを みる(ON/OFF)</button><button type="button" class="btn wide" data-act="evt" data-v="bonenkai">忘年会を みる</button><button type="button" class="btn wide" data-act="evt" data-v="omisoka">大晦日・紅白を みる</button><button type="button" class="btn wide" data-act="evt" data-v="oshogatsu">お正月を みる</button><button type="button" class="btn wide" data-act="evt" data-v="seijin">成人の日を みる</button><button type="button" class="btn wide" data-act="evoff">イベント OFF</button><button type="button" class="btn wide" data-act="frtest">おともだちを よぶ</button><button type="button" class="btn wide" data-act="wanttest">おねがいを ださせる</button><button type="button" class="btn wide" data-act="htest">へんしん させる</button><button type="button" class="btn wide" data-act="gtest">きんいろに へんしん させる</button><button type="button" class="btn wide" data-act="flowtest">おはなを 1日 そだてる</button><button type="button" class="btn wide" data-act="wishtest">おねがいを すぐ まとめる</button><button type="button" class="btn wide" data-act="wilt">しおれさせる(半日 ほうっておいた ことに する)</button><div class="row">';
+    if(TESTMODE){h+='<h3>確認用</h3><button type="button" class="btn wide" data-act="d1">1日 すすめる</button><button type="button" class="btn wide" data-act="d14">2週間 すすめる</button><button type="button" class="btn wide" data-act="eggt">たまごの じかんを すすめる</button><button type="button" class="btn wide" data-act="rbike">バイクに のせる</button><button type="button" class="btn wide" data-act="rcart">リアカーに のせる</button><button type="button" class="btn wide" data-act="cmtest">出張買取CM を みる</button><button type="button" class="btn wide" data-act="xmastest">クリスマスを みる(ON/OFF)</button><button type="button" class="btn wide" data-act="evt" data-v="bonenkai">忘年会を みる</button><button type="button" class="btn wide" data-act="evt" data-v="omisoka">大晦日・紅白を みる</button><button type="button" class="btn wide" data-act="evt" data-v="oshogatsu">お正月を みる</button><button type="button" class="btn wide" data-act="evt" data-v="seijin">成人の日を みる</button><button type="button" class="btn wide" data-act="evoff">イベント OFF</button><button type="button" class="btn wide" data-act="frtest">おともだちを よぶ</button><button type="button" class="btn wide" data-act="wanttest">おねがいを ださせる</button><button type="button" class="btn wide" data-act="muchatest">むちゃぶりを みる</button><button type="button" class="btn wide" data-act="htest">へんしん させる</button><button type="button" class="btn wide" data-act="gtest">きんいろに へんしん させる</button><button type="button" class="btn wide" data-act="flowtest">おはなを 1日 そだてる</button><button type="button" class="btn wide" data-act="wishtest">おねがいを すぐ まとめる</button><button type="button" class="btn wide" data-act="wilt">しおれさせる(半日 ほうっておいた ことに する)</button><div class="row">';
     [["morning","朝"],["day","昼"],["evening","夕方"],["night","夜"],["","時計どおり"]].forEach(function(o){h+='<button type="button" class="btn'+((timeOverride||"")===o[0]?' on':'')+'" data-act="tm" data-v="'+o[0]+'">'+o[1]+'</button>';});
     h+='</div><p class="note">動きや 背景を 確かめるための ボタンです。お渡しする前に消します。</p>';}
   }
@@ -2767,6 +2767,7 @@ document.addEventListener("click",function(e){
   else if(a==="ball")doBall();
   else if(a==="bed")doBed();
   else if(a==="wanttest"){closeSheet();lastAct=Date.now();if(asleep)wake();askWant();}
+  else if(a==="muchatest"){closeSheet();lastAct=Date.now();if(asleep)wake();showNode(mbNode());}
   else if(a==="wilt"){s.care.t=Date.now()-13*3600000;s.care.water=s.care.t;save();closeSheet();applyMood();}
   else if(a==="frtest"){closeSheet();if(!startVisit())endVisit();}
   else if(a==="frchip"){$("frNameField").value=v;}
@@ -3218,7 +3219,7 @@ function nextReal(){
     if(!one){showNode(closingNode(tg));return;}
   }
   if(stage()>=1&&evq.length){showNode(evq.shift());return;}
-  if(stage()>=1&&Math.random()<0.25&&s.age>=1){if(cmMaybe())return;showNode(activityNode());return;}
+  if(stage()>=1&&Math.random()<0.25&&s.age>=1){if(cmMaybe())return;if(mbMaybe())return;showNode(activityNode());return;}
   var t=randomTopic();
   if(t&&t.id&&tagOf(t))th={tag:tagOf(t),n:1};
   showNode(t);
@@ -3429,6 +3430,52 @@ function cmReady(){
   if(s.cm.d!==tk){s.cm.d=tk;s.cm.n=0;save();}
   return s.cm.n<2;
 }
+
+/* ===== むちゃぶりおねだり(言う→返事でつっこむ) ===== */
+var MUCHA=[
+ {q:R("おかね ほしい…","お金が ほしいです…"),ch:[
+   ["だめ!",R("しょぼーん…","しょぼーん…")],
+   ["はたらいて!",R("が〜ん","が〜ん。はたらきます…")],
+   ["しょうがないな〜",R("やった〜!♡","やった〜!ありがとう♡")]]},
+ {q:R("けんりょく が ほしい","権力が ほしいです"),ch:[
+   ["なまいき!",R("てへっ","てへっ")],
+   ["おうさま ごっこ?",R("ははー! ひかえおろう","ははー!ひかえおろう")],
+   ["だめ!",R("ちぇっ","ちぇっ")]]},
+ {q:R("おさけ のんでいい?","お酒 のんでいいですか?"),ch:[
+   ["だめ!",R("う〜… おちゃにする","う〜…お茶にします")],
+   ["ジュースなら",R("やった、かんぱーい♪","やった、かんぱーい♪")],
+   ["ひとくちだけ",R("くぅ〜!…うそ、おちゃでした","くぅ〜!…うそ、お茶でした")]]},
+ {q:R("かのじょ ほしい","かのじょが ほしいです"),ch:[
+   ["はやい!",R("えへへ","えへへ")],
+   ["わたしが いるよ",R("うれしい♡","うれしいです♡")],
+   ["およめさん さがす?",R("どきどき…","どきどき…")]]},
+ {q:R("もてたい!","もてたいです!"),ch:[
+   ["もう もててるよ",R("えへへ♪","えへへ♪")],
+   ["がんばれ",R("うん、がんばる!","はい、がんばります!")],
+   ["だめ!",R("ちぇっ","ちぇっ")]]},
+ {q:R("ごはん おかわり!","ごはん おかわり!"),ch:[
+   ["いいよ",R("やった〜! もぐもぐ","やった〜!いただきます")],
+   ["たべすぎ!",R("てへっ","てへっ")],
+   ["はんぶんね",R("うん、はんぶんこ♪","はい、はんぶんこ♪")]]},
+ {q:R("ゆうめいに なりたい!","有名に なりたいです!"),ch:[
+   ["もう スターだよ",R("きゃー♡","きゃー♡")],
+   ["サインの れんしゅう?",R("さささっ…!","さささっ…!")],
+   ["こつこつ がんばろ",R("はーい!","はい!")]]}
+];
+var mbLast=-1;
+function mbNode(){
+  var idx;do{idx=Math.floor(Math.random()*MUCHA.length);}while(MUCHA.length>1&&idx===mbLast);
+  mbLast=idx;var v=MUCHA[idx];
+  var ch=[];for(var i=0;i<v.ch.length;i++)ch.push([v.ch[i][0],v.ch[i][1]]);
+  return {text:v.q,ch:ch};
+}
+function mbMaybe(){
+  if(stage()<1||s.age<1)return false;
+  if(Math.random()>=0.45)return false;
+  showNode(mbNode());
+  return true;
+}
+
 function cmMaybe(){
   if(!cmReady()||Math.random()>=0.5)return false;
   s.cm.n++;save();
