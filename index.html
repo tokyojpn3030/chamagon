@@ -560,10 +560,10 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-04 版I-むちゃぶり";
+var APP_VER="2026-12-05 版J-起動ONOFF";
 var ADMIN=/[?&]admin=1/.test(location.search);
 var TESTMODE=!/github\.io$/.test(location.hostname)||/[?&]test=1/.test(location.search);
-var DEF={v:1,phase:"egg",egg:0,name:"ちゃまごん",born:0,pts:0,age:0,fs:1,me:null,people:[],talk:0,pet:0,typed:0,askMe:0,askP:0,nextMeAsk:3,nextPAsk:0,done:{},last:0,pid:1,calm:true,mem:{},wx:null,fr:{names:{},lastDay:0,last:""},care:{t:0,water:0},cnt:{talk:0,pet:0,play:0},omi:null,garden:[],memos:[],mid:1,wish:{p:[],on:{},lp:0,ann:0},seen:{},fseen:{},fday:{d:0,c:0},luckyDay:0,used:{},daily:{d:0,n:0,closed:0},gd:0,gdl:0,meals:{b:8,l:12,s:15,d:18,n:21,nOn:0},hourly:0,lastHour:0,accDay:0,sibs:{rin:{phase:"none"},cat:{phase:"none"}},ctry:{},goto:{},goIdx:0,goDay:0,goStarted:0,lastFlagV:0,hatDay:null,story:{i:0,d:0,tree:""},voice:0,note:[],cm:{d:0,n:0,last:""},taught:{},use:{opens:0,days:0,last:0,dlast:0},feel:{d:0,log:[]},xmasG:0,evG:"",share:0,sendWho:""};
+var DEF={v:1,phase:"egg",egg:0,name:"ちゃまごん",born:0,pts:0,age:0,fs:1,me:null,people:[],talk:0,pet:0,typed:0,askMe:0,askP:0,nextMeAsk:3,nextPAsk:0,done:{},last:0,pid:1,calm:true,mem:{},wx:null,fr:{names:{},lastDay:0,last:""},care:{t:0,water:0},cnt:{talk:0,pet:0,play:0},omi:null,garden:[],memos:[],mid:1,wish:{p:[],on:{},lp:0,ann:0},seen:{},fseen:{},fday:{d:0,c:0},luckyDay:0,used:{},daily:{d:0,n:0,closed:0},gd:0,gdl:0,meals:{b:8,l:12,s:15,d:18,n:21,nOn:0},hourly:0,lastHour:0,accDay:0,sibs:{rin:{phase:"none"},cat:{phase:"none"}},ctry:{},goto:{},goIdx:0,goDay:0,goStarted:0,lastFlagV:0,hatDay:null,story:{i:0,d:0,tree:""},voice:0,note:[],cm:{d:0,n:0,last:""},taught:{},use:{opens:0,days:0,last:0,dlast:0},feel:{d:0,log:[]},xmasG:0,evG:"",share:1,devId:"",shareInit:0};
 var s=load();
 function load(){
   var o={};
@@ -2646,11 +2646,8 @@ function settings(){
     var FL=(s.feel&&s.feel.log)||[],fc={'たのしい':0,'ふつう':0,'つまらない':0};FL.forEach(function(e){if(fc[e.f]!=null)fc[e.f]++;});
     if(FL.length)h+='<p>きもち … たのしい '+fc['たのしい']+' ・ ふつう '+fc['ふつう']+' ・ つまらない '+fc['つまらない']+'</p>';
     h+='<h3>なおすノート</h3><button type="button" class="btn wide" data-act="noteview">ノートを みる ('+((s.note||[]).length)+')</button><p class="note">ちゃまごんの へんじが へんだった ときは、へやの ひだりしたの まるい ボタンを おしてね。あとで ここで 見かえせます。</p>';
-    var WHO=[["おかあさん","おかあさん"],["むすめ","むすめ"],["じぶん","じぶん"]];
-    h+='<h3>かんりしゃに おくる</h3><p class="note">つかった ようす(ひらいた回数・最後に使った日・きもち)を かんりしゃに おくります。会話の 中みは おくりません。</p>';
-    h+='<div class="row">';WHO.forEach(function(w){h+='<button type="button" class="btn'+(s.sendWho===w[1]?' on':'')+'" data-act="sendwho" data-v="'+w[1]+'">'+w[0]+'</button>';});h+='</div>';
-    h+='<div class="row"><button type="button" class="btn'+(s.share?' on':'')+'" data-act="share" data-v="1">おくる ON</button><button type="button" class="btn'+(!s.share?' on':'')+'" data-act="share" data-v="0">おくる OFF</button></div>';
-    h+='<p class="note">'+(USAGE_URL?'':'※ まだ 送り先が せっていされていません。')+'</p>';
+    h+='<h3>起動</h3>';
+    h+='<div class="row"><button type="button" class="btn'+(s.share?' on':'')+'" data-act="share" data-v="1">ON</button><button type="button" class="btn'+(!s.share?' on':'')+'" data-act="share" data-v="0">OFF</button></div>';
     if(TESTMODE){h+='<h3>確認用</h3><button type="button" class="btn wide" data-act="d1">1日 すすめる</button><button type="button" class="btn wide" data-act="d14">2週間 すすめる</button><button type="button" class="btn wide" data-act="eggt">たまごの じかんを すすめる</button><button type="button" class="btn wide" data-act="rbike">バイクに のせる</button><button type="button" class="btn wide" data-act="rcart">リアカーに のせる</button><button type="button" class="btn wide" data-act="cmtest">出張買取CM を みる</button><button type="button" class="btn wide" data-act="xmastest">クリスマスを みる(ON/OFF)</button><button type="button" class="btn wide" data-act="evt" data-v="bonenkai">忘年会を みる</button><button type="button" class="btn wide" data-act="evt" data-v="omisoka">大晦日・紅白を みる</button><button type="button" class="btn wide" data-act="evt" data-v="oshogatsu">お正月を みる</button><button type="button" class="btn wide" data-act="evt" data-v="seijin">成人の日を みる</button><button type="button" class="btn wide" data-act="evoff">イベント OFF</button><button type="button" class="btn wide" data-act="frtest">おともだちを よぶ</button><button type="button" class="btn wide" data-act="wanttest">おねがいを ださせる</button><button type="button" class="btn wide" data-act="muchatest">むちゃぶりを みる</button><button type="button" class="btn wide" data-act="htest">へんしん させる</button><button type="button" class="btn wide" data-act="gtest">きんいろに へんしん させる</button><button type="button" class="btn wide" data-act="flowtest">おはなを 1日 そだてる</button><button type="button" class="btn wide" data-act="wishtest">おねがいを すぐ まとめる</button><button type="button" class="btn wide" data-act="wilt">しおれさせる(半日 ほうっておいた ことに する)</button><div class="row">';
     [["morning","朝"],["day","昼"],["evening","夕方"],["night","夜"],["","時計どおり"]].forEach(function(o){h+='<button type="button" class="btn'+((timeOverride||"")===o[0]?' on':'')+'" data-act="tm" data-v="'+o[0]+'">'+o[1]+'</button>';});
     h+='</div><p class="note">動きや 背景を 確かめるための ボタンです。お渡しする前に消します。</p>';}
@@ -2779,8 +2776,7 @@ document.addEventListener("click",function(e){
   else if(a==="voice"){s.voice=v==="1"?1:0;save();settings();if(s.voice)speakLine(say(R("こんにちは! {n}だよ","こんにちは、{n}です")));else stopVoice();}
   else if(a==="report")reportNow();
   else if(a==="admin"){adminOpen();}
-  else if(a==="sendwho"){s.sendWho=v;save();settings();}
-  else if(a==="share"){s.share=v==="1"?1:0;save();settings();if(s.share){cmToast("おくるを ONに しました");sendUsage("open");}}
+  else if(a==="share"){s.share=v==="1"?1:0;save();settings();if(s.share){cmToast("ON");sendUsage("open");}}
   else if(a==="noteview")noteView();
   else if(a==="notecopy")noteCopy();
   else if(a==="noteclear")openSheet('<h2>なおすノート</h2><p>ぜんぶ けして いいですか?</p><div class="row"><button type="button" class="btn go" data-act="noteclear2">けす</button><button type="button" class="btn" data-act="noteview">やめる</button></div>');
@@ -2811,6 +2807,7 @@ document.addEventListener("change",function(e){var sl=e.target.closest?e.target.
 $("write").addEventListener("submit",function(e){e.preventDefault();var i=$("msg");sendTyped(i.value);i.value="";});
 
 function boot(){
+  if(s&&s.phase&&s.shareInit!==1){s.share=1;s.shareInit=1;save();}
   setTimeout(function(){if(typeof buildSibs==="function")buildSibs();},300);
   if(s.phase==="born"&&!s.gdl&&!s.gd){s.gd=AGE_DAYS[Math.min(9,s.age)]||0;s.gdl=todayKey();save();}
   applyFs();applyScene();ballX=-($("room").clientWidth/2-32)*0.4;placeBall();renderTop();setSaid("");
@@ -3528,7 +3525,8 @@ var USAGE_URL="https://script.google.com/macros/s/AKfycbxGndYlxG5GZrfavzRzkJikT_
 function sendUsage(kind,extra){
   if(!USAGE_URL||!(s.share))return;
   try{
-    var body={k:kind,who:s.sendWho||(s.me?s.name:"")||"",opens:(s.use&&s.use.opens)||0,days:(s.use&&s.use.days)||0,last:(s.use&&s.use.last)||0,age:s.age};
+    if(!s.devId){s.devId=(Date.now().toString(36)+Math.random().toString(36).slice(2,6)).slice(-6);save();}
+    var body={k:kind,who:"たんまつ-"+s.devId,opens:(s.use&&s.use.opens)||0,days:(s.use&&s.use.days)||0,last:(s.use&&s.use.last)||0,age:s.age};
     if(kind==="feel"){var lg=(s.feel&&s.feel.log)||[],e=lg[lg.length-1]||{};body.feel=e.f||"";body.want=e.w||"";}
     if(extra){if(extra.q!=null)body.q=extra.q;if(extra.a!=null)body.a=extra.a;}
     fetch(USAGE_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)}).catch(function(){});
