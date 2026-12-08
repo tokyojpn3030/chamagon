@@ -589,11 +589,11 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-09 版T-画面漢字";
+var APP_VER="2026-12-09 版U-AI診断";
 var GEMINI_MODEL="gemini-2.5-flash";var GEMINI_EMBED="";var AI_DAILY=20;
 var ADMIN=/[?&]admin=1/.test(location.search);
 var TESTMODE=!/github\.io$/.test(location.hostname)||/[?&]test=1/.test(location.search);
-var DEF={v:1,phase:"egg",egg:0,name:"ちゃまごん",born:0,pts:0,age:0,fs:1,me:null,people:[],talk:0,pet:0,typed:0,askMe:0,askP:0,nextMeAsk:3,nextPAsk:0,done:{},last:0,pid:1,calm:true,mem:{},wx:null,fr:{names:{},lastDay:0,last:""},care:{t:0,water:0},cnt:{talk:0,pet:0,play:0},omi:null,garden:[],memos:[],mid:1,wish:{p:[],on:{},lp:0,ann:0},seen:{},fseen:{},fday:{d:0,c:0},luckyDay:0,used:{},daily:{d:0,n:0,closed:0},gd:0,gdl:0,meals:{b:8,l:12,s:15,d:18,n:21,nOn:0},hourly:0,lastHour:0,accDay:0,sibs:{rin:{phase:"none"},cat:{phase:"none"}},ctry:{},goto:{},goIdx:0,goDay:0,goStarted:0,lastFlagV:0,hatDay:null,story:{i:0,d:0,tree:""},voice:0,note:[],cm:{d:0,n:0,last:""},taught:{},use:{opens:0,days:0,last:0,dlast:0},feel:{d:0,log:[]},xmasG:0,evG:"",share:1,devId:"",shareInit:0,ep1:0,ai:{d:0,n:0},aiKey:"",aiOff:0};
+var DEF={v:1,phase:"egg",egg:0,name:"ちゃまごん",born:0,pts:0,age:0,fs:1,me:null,people:[],talk:0,pet:0,typed:0,askMe:0,askP:0,nextMeAsk:3,nextPAsk:0,done:{},last:0,pid:1,calm:true,mem:{},wx:null,fr:{names:{},lastDay:0,last:""},care:{t:0,water:0},cnt:{talk:0,pet:0,play:0},omi:null,garden:[],memos:[],mid:1,wish:{p:[],on:{},lp:0,ann:0},seen:{},fseen:{},fday:{d:0,c:0},luckyDay:0,used:{},daily:{d:0,n:0,closed:0},gd:0,gdl:0,meals:{b:8,l:12,s:15,d:18,n:21,nOn:0},hourly:0,lastHour:0,accDay:0,sibs:{rin:{phase:"none"},cat:{phase:"none"}},ctry:{},goto:{},goIdx:0,goDay:0,goStarted:0,lastFlagV:0,hatDay:null,story:{i:0,d:0,tree:""},voice:0,note:[],cm:{d:0,n:0,last:""},taught:{},use:{opens:0,days:0,last:0,dlast:0},feel:{d:0,log:[]},xmasG:0,evG:"",share:1,devId:"",shareInit:0,ep1:0,ai:{d:0,n:0},aiKey:"",aiOff:0,aiLast:""};
 var s=load();
 function load(){
   var o={};
@@ -946,28 +946,30 @@ function aiOn(){
   if(s.ai.d!==todayKey())return true;
   return (s.ai.n||0)<AI_DAILY;
 }
-function geminiChat(t){
+var lastAiErr="";
+function geminiChat(t){lastAiErr="";
   var cn=callName();
   var persona="あなたは『"+(s.name||"ちゃまごん")+"』。たまごから生まれた 小さくて かわいい子で、"+s.age+"さい。入院中の おかあさんや 家族を やさしく いやすために はなす。へんじは みじかく(1〜2ぶん、やく40字まで)、"+(s.age<6?"ひらがな ばかりで ":"やさしい ことばで ")+"あかるく あまえんぼうに。あいてを「"+cn+"」と よぶ。むずかしいはなし・びょうきの アドバイス・こわい こと・かなしい ことは いわない。あいてが かなしいときは やさしく よりそう。きごうは ひかえめに。";
   var prompt=persona+"\n\nあいての ことば:「"+t+"」\nちゃまごんの へんじ(みじかく1〜2ぶん):";
   var body={contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:120,temperature:0.9}};
   var url="https://generativelanguage.googleapis.com/v1beta/models/"+GEMINI_MODEL+":generateContent?key="+encodeURIComponent(aiKeyVal());
   return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(j){
-    try{return (j.candidates[0].content.parts[0].text||"").trim();}catch(e){return "";}
+    if(j&&j.error){lastAiErr="API: "+(j.error.message||j.error.status||"エラー");return "";}
+    try{return (j.candidates[0].content.parts[0].text||"").trim();}catch(e){lastAiErr="返事が空";return "";}
   });
 }
 function aiReply(t,fb){
-  if(!aiOn()){fb();return;}
-  var done=false,to=setTimeout(function(){if(done)return;done=true;fb();},9000);
+  if(!aiOn()){s.aiLast=(!aiKeyVal()?"かぎ無し":(s.aiOff?"OFF":"上限/オフライン"));save();fb();return;}
+  var done=false,to=setTimeout(function(){if(done)return;done=true;s.aiLast="おそくて中止(9秒)";save();fb();},9000);
   setFace("happy",2600);react(say(L("…","えっとね…","えーとね…","ええと…")));
   geminiChat(t).then(function(txt){
     if(done)return;done=true;clearTimeout(to);
-    if(!txt){fb();return;}
+    if(!txt){s.aiLast=lastAiErr||"返事が空";save();fb();return;}
     if(!s.ai)s.ai={d:0,n:0};
     if(s.ai.d!==todayKey()){s.ai.d=todayKey();s.ai.n=0;}
-    s.ai.n++;save();
+    s.ai.n++;s.aiLast="OK";save();
     prefix=txt;setFace("happy",1600);hearts(2);emote();addPts(4);next();
-  }).catch(function(){if(done)return;done=true;clearTimeout(to);fb();});
+  }).catch(function(e){if(done)return;done=true;clearTimeout(to);s.aiLast="エラー: "+((e&&e.message)||"つながらない");save();fb();});
 }
 function sendTyped(t){
   t=t.replace(/\s+/g," ").trim();
@@ -2773,6 +2775,7 @@ function settings(){
   if(ADMIN){h+='<h3>管理者</h3><button type="button" class="btn go wide" data-act="admin">使った 様子を 見る</button><p class="note">みんなの 使った 様子(最後に使った日・回数・気持ち)を 見ます。</p>';
     h+='<h3>AI(会話)</h3>';
     h+='<div class="row"><button type="button" class="btn'+(!s.aiOff?' on':'')+'" data-act="aitoggle" data-v="1">ON</button><button type="button" class="btn'+(s.aiOff?' on':'')+'" data-act="aitoggle" data-v="0">OFF</button></div>';
+    h+='<p style="color:#b5651d;margin:4px 0">さいごのAI: '+esc(s.aiLast||"まだ")+'</p>';
     h+='<p style="color:#2e6f52;margin:4px 0">今の 鍵: '+(aiKeyVal()?'あり':'なし')+' ・ 今日 残り '+Math.max(0,AI_DAILY-((s.ai&&s.ai.d===todayKey())?s.ai.n:0))+'回</p>';
     h+='<input id="aiKeyIn" type="text" placeholder="AIの 鍵(APIキー)を 貼る" style="width:100%;box-sizing:border-box;padding:8px;font-size:16px;border:2px solid var(--line,#ccd);border-radius:10px" value="'+esc(s.aiKey||"")+'">';
     h+='<button type="button" class="btn go wide" data-act="aikeysave" style="margin-top:6px">鍵を 保存</button>';}
