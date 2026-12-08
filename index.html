@@ -474,8 +474,8 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 <div class="app" id="app">
   <header class="top">
     <div class="who"><b id="hName">たまご</b><span id="hSub">もうすぐ うまれます</span><span id="hDate" class="hdate"></span></div>
-    <button class="gear play careobj hide" type="button" data-act="ask" id="btnAsk" data-tip="ちゃまごんの おねがいを 見ます">おねがい</button>
-    <button class="gear play careobj hide" type="button" data-act="menu" id="btnMenu" data-tip="おみくじ・うらない・へんしん などで あそびます">たのしみ</button>
+    <button class="gear play careobj hide" type="button" data-act="ask" id="btnAsk" data-tip="ちゃまごんの お願いを 見ます">お願い</button>
+    <button class="gear play careobj hide" type="button" data-act="menu" id="btnMenu" data-tip="おみくじ・うらない・へんしん などで あそびます">楽しみ</button>
     <button class="gear" type="button" data-act="settings" id="btnSettings" data-tip="文字の大きさ・動き・こえ などを 変えられます">設定</button>
   </header>
   <div class="grow" id="grow"><span id="growLabel">つぎの おおきさまで</span><i><u id="growBar"></u></i></div>
@@ -577,11 +577,11 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
     <div class="choices" id="choices"></div>
     <form class="write hide" id="write" autocomplete="off">
       <input id="msg" type="text" inputmode="text" maxlength="60" placeholder="もじで おはなし する" aria-label="もじで おはなし する">
-      <button type="submit" id="btnSend" data-tip="入力した文字や えらんだ返事を ちゃまごんに送ります">おくる</button>
+      <button type="submit" id="btnSend" data-tip="入力した文字や えらんだ返事を ちゃまごんに送ります">送る</button>
     </form>
   </section>
 
-  <button type="button" class="pausecover hide" id="pauseCover" data-act="resume">ちゃまごんは おやすみ中です<br>タッチすると おきます</button>
+  <button type="button" class="pausecover hide" id="pauseCover" data-act="resume">ちゃまごんは お休み中です<br>タッチすると おきます</button>
   <div class="sheet hide" id="sheet"><div class="card" id="card"></div></div>
 </div>
 
@@ -589,7 +589,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-09 版S-漢字";
+var APP_VER="2026-12-09 版T-画面漢字";
 var GEMINI_MODEL="gemini-2.5-flash";var GEMINI_EMBED="";var AI_DAILY=20;
 var ADMIN=/[?&]admin=1/.test(location.search);
 var TESTMODE=!/github\.io$/.test(location.hostname)||/[?&]test=1/.test(location.search);
@@ -1374,7 +1374,7 @@ function doCmd(k){
 function askSheet(){
   var st=stage(),h='<h2>'+esc(s.name)+'に おねがい</h2><div class="grid" style="grid-template-columns:1fr 1fr">';
   CMDS.forEach(function(c){if(c.st<=st)h+='<button type="button" class="btn" data-act="cmd" data-v="'+c.k+'">'+c.l+'</button>';});
-  h+='</div><p class="note">大きく なると、おねがい できる ことが ふえます。文字で「まわって」のように 打っても 通じます。小さい うちは、ときどき まちがえます。</p><button type="button" class="btn go wide" data-act="close">とじる</button>';
+  h+='</div><p class="note">大きく なると、おねがい できる ことが ふえます。文字で「まわって」のように 打っても 通じます。小さい うちは、ときどき まちがえます。</p><button type="button" class="btn go wide" data-act="close">閉じる</button>';
   openSheet(h);
 }
 
@@ -1779,18 +1779,18 @@ function drawOmikuji(fromTalk){
 function omikujiSheet(fromTalk){
   if(fromTalk)pendingNext=true;
   var o=omikujiToday();
-  if(!o){openSheet('<h2>おみくじ</h2><p>1日に 1回 ひけます。</p><button type="button" class="btn go wide" data-act="omidraw">ひく</button><button type="button" class="btn wide" data-act="close">とじる</button>');return;}
+  if(!o){openSheet('<h2>おみくじ</h2><p>1日に 1回 ひけます。</p><button type="button" class="btn go wide" data-act="omidraw">ひく</button><button type="button" class="btn wide" data-act="close">閉じる</button>');return;}
   var r=OMI[o.i];
-  openSheet('<h2>きょうの おみくじ</h2><div class="omi">'+r[0]+'</div><p style="text-align:center">('+r[1]+')</p><p>'+esc(o.m)+'</p><p>ラッキーカラー:'+esc(o.c)+'<br>ラッキーな もの:'+esc(o.it)+'</p>'+(s.luckyDay===todayKey()?'<p class="note">ラッキーな すがたを 見た ので、ひとつ よく なりました。</p>':'')+'<p class="note">つぎは あした ひけます。</p><button type="button" class="btn go wide" data-act="close">とじる</button>');
+  openSheet('<h2>きょうの おみくじ</h2><div class="omi">'+r[0]+'</div><p style="text-align:center">('+r[1]+')</p><p>'+esc(o.m)+'</p><p>ラッキーカラー:'+esc(o.c)+'<br>ラッキーな もの:'+esc(o.it)+'</p>'+(s.luckyDay===todayKey()?'<p class="note">ラッキーな すがたを 見た ので、ひとつ よく なりました。</p>':'')+'<p class="note">つぎは あした ひけます。</p><button type="button" class="btn go wide" data-act="close">閉じる</button>');
 }
 var SIGNS=[["やぎざ",1222,119],["みずがめざ",120,218],["うおざ",219,320],["おひつじざ",321,419],["おうしざ",420,520],["ふたござ",521,621],["かにざ",622,722],["ししざ",723,822],["おとめざ",823,922],["てんびんざ",923,1023],["さそりざ",1024,1122],["いてざ",1123,1221]];
 function signOf(m,d){var v=m*100+d;for(var i=1;i<SIGNS.length;i++){if(v>=SIGNS[i][1]&&v<=SIGNS[i][2])return i;}return 0;}
 var URA=["だれかと すこし おはなし すると、こころが かるく なる ひ","まどの そとを みると、すてきな はっけんが ありそう","あたたかい のみものが しあわせを はこんで くれる ひ","ありがとうを いうと、えがおが ふえる ひ","むかしの たのしい おもいでを おもいだすと いい ひ","ゆっくり いきを すうと、きもちが ととのう ひ","すきな うたを くちずさむと、うんが あがる ひ","てがみや メッセージに いい しらせが ありそう","ちいさな ことに わらえる ひ。にっこりを たいせつに","おひるねで いい ゆめが みられそう","だれかの やさしさに きづける ひ","あたらしい ことばを ひとつ おぼえると いい ひ","いろの きれいな ものを みると げんきが でる ひ","なつかしい ひとから れんらくが ありそう","のんびり すごすほど いい ことが ある ひ","ちゃまごんを なでると、もっと いい ひに なる ひ"];
 function uranaiSheet(fromTalk){
   if(fromTalk)pendingNext=true;
-  if(!s.me){openSheet('<h2>きょうの うらない</h2><p>うらないには、たんじょうびが ひつようです。</p><button type="button" class="btn go wide" data-act="uraaddme">たんじょうびを いれる</button><button type="button" class="btn wide" data-act="close">とじる</button>');return;}
+  if(!s.me){openSheet('<h2>きょうの うらない</h2><p>うらないには、たんじょうびが ひつようです。</p><button type="button" class="btn go wide" data-act="uraaddme">たんじょうびを いれる</button><button type="button" class="btn wide" data-act="close">閉じる</button>');return;}
   var si=signOf(s.me.m,s.me.d),h=(todayKey()*7+si*977)%100003,msg=URA[h%URA.length],stars=3+(Math.floor(h/7)%3),times=["あさ","おひる","おやつの じかん","ゆうがた","よる"];
-  openSheet('<h2>きょうの うらない</h2><p style="text-align:center;font-size:1.2rem;font-weight:700">'+SIGNS[si][0]+'</p><div class="stars">'+"★★★★★".slice(0,stars)+'<span style="color:var(--line)">'+"★★★★★".slice(stars)+'</span></div><p>'+msg+'</p><p>ラッキータイム:'+times[Math.floor(h/13)%times.length]+'</p><button type="button" class="btn go wide" data-act="close">とじる</button>');
+  openSheet('<h2>きょうの うらない</h2><p style="text-align:center;font-size:1.2rem;font-weight:700">'+SIGNS[si][0]+'</p><div class="stars">'+"★★★★★".slice(0,stars)+'<span style="color:var(--line)">'+"★★★★★".slice(stars)+'</span></div><p>'+msg+'</p><p>ラッキータイム:'+times[Math.floor(h/13)%times.length]+'</p><button type="button" class="btn go wide" data-act="close">閉じる</button>');
 }
 
 /* ---------- garden ---------- */
@@ -1857,16 +1857,16 @@ function memoSheet(){
   var list=s.memos.slice().sort(function(a,b){return (a.done-b.done)||((a.due||99999999)-(b.due||99999999));});
   if(!list.length)h+='<p class="note">まだ ありません。「おぼえて あした むすめが くる」のように 文字で 話しかけても おぼえます。</p>';
   list.forEach(function(m){
-    h+='<div class="memo'+(m.done?' dn':'')+'"><span>'+esc(m.text)+'</span><span class="note">'+keyLabel(m.due)+(m.done?' ・ すみ':'')+'</span><div class="row"><button type="button" class="btn" data-act="memodone" data-v="'+m.id+'">'+(m.done?'もどす':'すんだ')+'</button><button type="button" class="btn" data-act="memoedit" data-v="'+m.id+'">なおす</button><button type="button" class="btn warn" data-act="memodel" data-v="'+m.id+'">けす</button></div></div>';
+    h+='<div class="memo'+(m.done?' dn':'')+'"><span>'+esc(m.text)+'</span><span class="note">'+keyLabel(m.due)+(m.done?' ・ すみ':'')+'</span><div class="row"><button type="button" class="btn" data-act="memodone" data-v="'+m.id+'">'+(m.done?'もどす':'すんだ')+'</button><button type="button" class="btn" data-act="memoedit" data-v="'+m.id+'">直す</button><button type="button" class="btn warn" data-act="memodel" data-v="'+m.id+'">消す</button></div></div>';
   });
-  h+='</div><p class="note">きげんの 日と 前の日に、ちゃまごんが おしえます(アプリを ひらいた ときに)。声で のこす 機能は、あとで 入ります。</p><button type="button" class="btn wide" data-act="close">とじる</button>';
+  h+='</div><p class="note">きげんの 日と 前の日に、ちゃまごんが おしえます(アプリを ひらいた ときに)。声で のこす 機能は、あとで 入ります。</p><button type="button" class="btn wide" data-act="close">閉じる</button>';
   openSheet(h);
 }
 function memoEdit(id){
   var m=id?s.memos.filter(function(x){return String(x.id)===String(id);})[0]:null,due=m&&m.due?String(m.due):"",dv=due?due.slice(0,4)+"-"+due.slice(4,6)+"-"+due.slice(6,8):"";
   var h='<h2>'+(m?'おぼえがきを なおす':'あたらしい おぼえがき')+'</h2><input class="field" id="memoText" type="text" maxlength="40" value="'+(m?esc(m.text):'')+'" aria-label="おぼえがき"><h3>きげん</h3><div class="row">';
   [["きょう",0],["あした",1],["あさって",2]].forEach(function(o){h+='<button type="button" class="btn" data-act="memoq" data-v="'+o[1]+'">'+o[0]+'</button>';});
-  h+='<button type="button" class="btn" data-act="memoq" data-v="x">なし</button></div><input class="field" id="memoDate" type="date" value="'+dv+'" aria-label="きげんの 日"><p class="note hide" id="memoErr" style="color:var(--blush)">おぼえがきを いれてください。</p><button type="button" class="btn go wide" data-act="memosave" data-v="'+(m?m.id:'')+'">ほぞん する</button><button type="button" class="btn wide" data-act="memoback">もどる</button>';
+  h+='<button type="button" class="btn" data-act="memoq" data-v="x">なし</button></div><input class="field" id="memoDate" type="date" value="'+dv+'" aria-label="きげんの 日"><p class="note hide" id="memoErr" style="color:var(--blush)">おぼえがきを いれてください。</p><button type="button" class="btn go wide" data-act="memosave" data-v="'+(m?m.id:'')+'">ほぞん する</button><button type="button" class="btn wide" data-act="memoback">戻る</button>';
   openSheet(h);
 }
 function memoSave(id){
@@ -1933,8 +1933,8 @@ function wishSheet(fromTalk){
   h+='</div><h3>おぼえた おねがい</h3><div class="list">';
   var ks=Object.keys(s.wish.on);
   if(!ks.length)h+='<p class="note">まだ ありません。</p>';
-  ks.forEach(function(k){h+='<div class="item"><span>'+esc(s.wish.on[k].label)+'</span><button type="button" class="btn warn" data-act="wdel" data-v="'+k+'">けす</button></div>';});
-  h+='</div><button type="button" class="btn go wide" data-act="close">とじる</button>';
+  ks.forEach(function(k){h+='<div class="item"><span>'+esc(s.wish.on[k].label)+'</span><button type="button" class="btn warn" data-act="wdel" data-v="'+k+'">消す</button></div>';});
+  h+='</div><button type="button" class="btn go wide" data-act="close">閉じる</button>';
   openSheet(h);
 }
 function wishAdded(){wishSheet();var e=$("wMsg");if(e){e.textContent=wishReply();e.classList.remove("hide");}}
@@ -1969,7 +1969,7 @@ var JOKES=["ふとんが ふっとんだ!","アルミかんの うえに ある 
 
 /* ---------- menu & zukan ---------- */
 function menuSheet(){
-  openSheet('<h2>たのしみ</h2><div class="grid" style="grid-template-columns:1fr 1fr"><button type="button" class="btn" data-act="omi">おみくじ</button><button type="button" class="btn" data-act="ura">うらない</button><button type="button" class="btn" data-act="memo">おぼえがき</button><button type="button" class="btn" data-act="wish">こう なって ほしい</button><button type="button" class="btn" data-act="zukan">ずかん</button><button type="button" class="btn" data-act="janken">じゃんけん</button><button type="button" class="btn" data-act="oyatsu">おやつを あげる</button></div><p class="note">おはなの たねは、へやの したの つちを タッチすると うえられます。</p><button type="button" class="btn go wide" data-act="close">とじる</button>');
+  openSheet('<h2>楽しみ</h2><div class="grid" style="grid-template-columns:1fr 1fr"><button type="button" class="btn" data-act="omi">おみくじ</button><button type="button" class="btn" data-act="ura">うらない</button><button type="button" class="btn" data-act="memo">おぼえがき</button><button type="button" class="btn" data-act="wish">こう なって ほしい</button><button type="button" class="btn" data-act="zukan">ずかん</button><button type="button" class="btn" data-act="janken">じゃんけん</button><button type="button" class="btn" data-act="oyatsu">おやつを あげる</button></div><p class="note">おはなの たねは、へやの したの つちを タッチすると うえられます。</p><button type="button" class="btn go wide" data-act="close">閉じる</button>');
 }
 function jankenAsk(){
   finishTalk();
@@ -2030,7 +2030,7 @@ function zukanSheet(){
   h+='</div><p class="note">'+n+' / '+keys.length+' しゅるい みつけたよ</p><h2>おはな ずかん</h2><div class="zk">';
   var m=0,fk=Object.keys(FL);
   fk.forEach(function(k){var sd=s.fseen[k];if(sd)m++;h+='<div class="'+(sd?'':'no')+'">'+(sd?FL[k][0]+'<br><span class="note">'+keyLabel(sd)+'</span>':'？？？')+'</div>';});
-  h+='</div><p class="note">'+m+' / '+fk.length+' しゅるい さかせたよ</p><button type="button" class="btn go wide" data-act="close">とじる</button>';
+  h+='</div><p class="note">'+m+' / '+fk.length+' しゅるい さかせたよ</p><button type="button" class="btn go wide" data-act="close">閉じる</button>';
   openSheet(h);
 }
 var pendingNext=false;
@@ -2193,7 +2193,7 @@ function rokuyoSheet(){
   if(ri>=0)h+='<p>'+ROKU_M[ri]+'</p>';
   h+='<h3>六曜の いみ</h3><div class="list">';
   ROKU.forEach(function(r,i){h+='<div class="item"'+(i===ri?' style="border-color:var(--mint-deep);border-width:2px"':'')+'><span><b>'+r+'</b>('+ROKU_K[i]+')<br><span class="note">'+ROKU_M[i]+'</span></span></div>';});
-  h+='</div><p class="note">むかしからの いいつたえです。</p><button type="button" class="btn go wide" data-act="close">とじる</button>';
+  h+='</div><p class="note">むかしからの いいつたえです。</p><button type="button" class="btn go wide" data-act="close">閉じる</button>';
   openSheet(h);
 }
 var WD=["日","月","火","水","木","金","土"];
@@ -2744,7 +2744,7 @@ function zukanSheet(){
   var gn=Object.keys(s.goto||{}).length;
   h+='</div><h2>ごとうち ずかん('+gn+' / 47)</h2><div class="zk">';
   PREF.forEach(function(p,i){var sd=s.goto&&s.goto[i];h+='<div class="'+(sd?'':'no')+'">'+p[0]+'<br><span class="note">'+(sd?p[1]:'？？？')+'</span></div>';});
-  h+='</div><button type="button" class="btn go wide" data-act="close">とじる</button>';
+  h+='</div><button type="button" class="btn go wide" data-act="close">閉じる</button>';
   openSheet(h);
 }
 
@@ -2770,33 +2770,33 @@ function resumeAll(){
 }
 function settings(){
   var h='<h2>設定</h2><p class="note" style="text-align:center;opacity:.7;margin-top:-6px">版 '+APP_VER+'</p>';
-  if(ADMIN){h+='<h3>かんりしゃ</h3><button type="button" class="btn go wide" data-act="admin">つかった ようすを みる</button><p class="note">みんなの つかった ようす(最後に使った日・回数・きもち)を 見ます。</p>';
-    h+='<h3>AI(しゃべり)</h3>';
+  if(ADMIN){h+='<h3>管理者</h3><button type="button" class="btn go wide" data-act="admin">使った 様子を 見る</button><p class="note">みんなの 使った 様子(最後に使った日・回数・気持ち)を 見ます。</p>';
+    h+='<h3>AI(会話)</h3>';
     h+='<div class="row"><button type="button" class="btn'+(!s.aiOff?' on':'')+'" data-act="aitoggle" data-v="1">ON</button><button type="button" class="btn'+(s.aiOff?' on':'')+'" data-act="aitoggle" data-v="0">OFF</button></div>';
-    h+='<p style="color:#2e6f52;margin:4px 0">いまの かぎ: '+(aiKeyVal()?'あり':'なし')+' ・ きょう のこり '+Math.max(0,AI_DAILY-((s.ai&&s.ai.d===todayKey())?s.ai.n:0))+'かい</p>';
-    h+='<input id="aiKeyIn" type="text" placeholder="AIの かぎ(APIキー)を はる" style="width:100%;box-sizing:border-box;padding:8px;font-size:16px;border:2px solid var(--line,#ccd);border-radius:10px" value="'+esc(s.aiKey||"")+'">';
-    h+='<button type="button" class="btn go wide" data-act="aikeysave" style="margin-top:6px">かぎを ほぞん</button>';}
-  h+=(s.phase==="born"?'<button type="button" class="btn go wide" data-act="pause">ちゃまごんを おやすみ させる</button><p class="note">うごきを ぜんぶ とめて、でんちを せつやく します。画面を タッチすると おきます。</p>':'')+'<h3>文字の大きさ</h3><div class="row">';
+    h+='<p style="color:#2e6f52;margin:4px 0">今の 鍵: '+(aiKeyVal()?'あり':'なし')+' ・ 今日 残り '+Math.max(0,AI_DAILY-((s.ai&&s.ai.d===todayKey())?s.ai.n:0))+'回</p>';
+    h+='<input id="aiKeyIn" type="text" placeholder="AIの 鍵(APIキー)を 貼る" style="width:100%;box-sizing:border-box;padding:8px;font-size:16px;border:2px solid var(--line,#ccd);border-radius:10px" value="'+esc(s.aiKey||"")+'">';
+    h+='<button type="button" class="btn go wide" data-act="aikeysave" style="margin-top:6px">鍵を 保存</button>';}
+  h+=(s.phase==="born"?'<button type="button" class="btn go wide" data-act="pause">ちゃまごんを お休み させる</button><p class="note">うごきを ぜんぶ とめて、でんちを せつやく します。画面を タッチすると おきます。</p>':'')+'<h3>文字の大きさ</h3><div class="row">';
   ["ふつう","大きい","とても大きい"].forEach(function(t,i){h+='<button type="button" class="btn'+(s.fs===i?' on':'')+'" data-act="fs" data-v="'+i+'">'+t+'</button>';});
   h+='</div>';
   h+='<h3>動き</h3><div class="row"><button type="button" class="btn'+(s.calm?' on':'')+'" data-act="calm" data-v="1">ひかえめ ON</button><button type="button" class="btn'+(!s.calm?' on':'')+'" data-act="calm" data-v="0">ひかえめ OFF</button></div><p class="note">ONに すると、ゆっくり 歩いたり 見回したり します。OFFに すると、走ったり 回ったり 元気に 動きます。</p>';
-    h+='<h3>ちゃまごんの こえ</h3>'+(voiceOK()?'<div class="row"><button type="button" class="btn'+(s.voice?' on':'')+'" data-act="voice" data-v="1">こえ ON</button><button type="button" class="btn'+(!s.voice?' on':'')+'" data-act="voice" data-v="0">こえ OFF</button></div><p class="note">ONに すると、ちゃまごんが ことばを こえに だして しゃべります。ちいさい うちは たかい こえで、おおきく なると おちついた こえに なります。</p>':'<p class="note">この きかいでは こえが だせません。</p>');
-  h+='<h3>きょうの 天気</h3><div class="row">';
+    h+='<h3>ちゃまごんの 声</h3>'+(voiceOK()?'<div class="row"><button type="button" class="btn'+(s.voice?' on':'')+'" data-act="voice" data-v="1">こえ ON</button><button type="button" class="btn'+(!s.voice?' on':'')+'" data-act="voice" data-v="0">こえ OFF</button></div><p class="note">ONに すると、ちゃまごんが ことばを こえに だして しゃべります。ちいさい うちは たかい こえで、おおきく なると おちついた こえに なります。</p>':'<p class="note">この きかいでは こえが だせません。</p>');
+  h+='<h3>今日の 天気</h3><div class="row">';
   [["sun","はれ"],["cloud","くもり"],["rain","あめ"]].forEach(function(o){h+='<button type="button" class="btn'+(wxNow()===o[0]?' on':'')+'" data-act="wx" data-v="'+o[0]+'">'+o[1]+'</button>';});
   h+='</div>';
   if(s.phase==="born"){
-    h+='<h3>なまえ</h3><div class="row"><input class="field" id="renameField" type="text" maxlength="10" value="'+esc(s.name)+'" aria-label="なまえ" style="flex:1;width:auto;min-width:0"><button type="button" class="btn" data-act="rename">かえる</button></div>';
-    h+='<h3>たんじょうび</h3><div class="list">';
-    h+='<div class="item"><span>あなた:'+(s.me?bday(s.me):"まだ")+'</span><button type="button" class="btn" data-act="addme">'+(s.me?"なおす":"いれる")+'</button>'+(s.me?'<button type="button" class="btn warn" data-act="delme">けす</button>':'')+'</div>';
-    s.people.forEach(function(p){h+='<div class="item"><span>'+esc(p.name)+':'+bday(p)+'</span><button type="button" class="btn warn" data-act="delp" data-v="'+p.id+'">けす</button></div>';});
-    h+='</div><button type="button" class="btn wide" data-act="addperson">だいじな ひとを ついか する</button>';
+    h+='<h3>名前</h3><div class="row"><input class="field" id="renameField" type="text" maxlength="10" value="'+esc(s.name)+'" aria-label="なまえ" style="flex:1;width:auto;min-width:0"><button type="button" class="btn" data-act="rename">変える</button></div>';
+    h+='<h3>誕生日</h3><div class="list">';
+    h+='<div class="item"><span>あなた:'+(s.me?bday(s.me):"まだ")+'</span><button type="button" class="btn" data-act="addme">'+(s.me?"直す":"入れる")+'</button>'+(s.me?'<button type="button" class="btn warn" data-act="delme">消す</button>':'')+'</div>';
+    s.people.forEach(function(p){h+='<div class="item"><span>'+esc(p.name)+':'+bday(p)+'</span><button type="button" class="btn warn" data-act="delp" data-v="'+p.id+'">消す</button></div>';});
+    h+='</div><button type="button" class="btn wide" data-act="addperson">大事な 人を 追加する</button>';
     h+='<p class="note">たんじょうびと なまえは、この スマホの 中だけに 保存されます。</p>';
-    h+='<h3>きろく</h3><p>おはなし '+s.talk+'回 ・ もじ '+s.typed+'回 ・ なでなで '+s.pet+'回</p>';
+    h+='<h3>記録</h3><p>会話 '+s.talk+'回 ・ 文字 '+s.typed+'回 ・ なでなで '+s.pet+'回</p>';
     var U=s.use||{opens:0,days:0,last:0},lastd=U.last?new Date(U.last):null,lds=lastd?((lastd.getMonth()+1)+'月'+lastd.getDate()+'日'):'ーー';
     h+='<p>ひらいた回数 '+(U.opens||0)+'回 ・ つかった日数 '+(U.days||0)+'日 ・ さいきん '+lds+'</p>';
     var FL=(s.feel&&s.feel.log)||[],fc={'たのしい':0,'ふつう':0,'つまらない':0};FL.forEach(function(e){if(fc[e.f]!=null)fc[e.f]++;});
     if(FL.length)h+='<p>きもち … たのしい '+fc['たのしい']+' ・ ふつう '+fc['ふつう']+' ・ つまらない '+fc['つまらない']+'</p>';
-    h+='<h3>なおすノート</h3><button type="button" class="btn wide" data-act="noteview">ノートを みる ('+((s.note||[]).length)+')</button><p class="note">ちゃまごんの へんじが へんだった ときは、へやの ひだりしたの まるい ボタンを おしてね。あとで ここで 見かえせます。</p>';
+    h+='<h3>直すノート</h3><button type="button" class="btn wide" data-act="noteview">ノートを みる ('+((s.note||[]).length)+')</button><p class="note">ちゃまごんの へんじが へんだった ときは、へやの ひだりしたの まるい ボタンを おしてね。あとで ここで 見かえせます。</p>';
     h+='<h3>起動</h3>';
     h+='<div class="row"><button type="button" class="btn'+(s.share?' on':'')+'" data-act="share" data-v="1">ON</button><button type="button" class="btn'+(!s.share?' on':'')+'" data-act="share" data-v="0">OFF</button></div>';
     if(TESTMODE){h+='<h3>確認用</h3><button type="button" class="btn wide" data-act="d1">1日 すすめる</button><button type="button" class="btn wide" data-act="d14">2週間 すすめる</button><button type="button" class="btn wide" data-act="eggt">たまごの じかんを すすめる</button><button type="button" class="btn wide" data-act="rbike">バイクに のせる</button><button type="button" class="btn wide" data-act="rcart">リアカーに のせる</button><button type="button" class="btn wide" data-act="cmtest">出張買取CM を みる</button><button type="button" class="btn wide" data-act="paradetest">家族パレードを みる</button><button type="button" class="btn wide" data-act="gagtest">ギャグを みる</button><button type="button" class="btn wide" data-act="xmastest">クリスマスを みる(ON/OFF)</button><button type="button" class="btn wide" data-act="evt" data-v="bonenkai">忘年会を みる</button><button type="button" class="btn wide" data-act="evt" data-v="omisoka">大晦日・紅白を みる</button><button type="button" class="btn wide" data-act="evt" data-v="oshogatsu">お正月を みる</button><button type="button" class="btn wide" data-act="evt" data-v="seijin">成人の日を みる</button><button type="button" class="btn wide" data-act="evoff">イベント OFF</button><button type="button" class="btn wide" data-act="frtest">おともだちを よぶ</button><button type="button" class="btn wide" data-act="wanttest">おねがいを ださせる</button><button type="button" class="btn wide" data-act="muchatest">むちゃぶりを みる</button><button type="button" class="btn wide" data-act="htest">へんしん させる</button><button type="button" class="btn wide" data-act="gtest">きんいろに へんしん させる</button><button type="button" class="btn wide" data-act="flowtest">おはなを 1日 そだてる</button><button type="button" class="btn wide" data-act="wishtest">おねがいを すぐ まとめる</button><button type="button" class="btn wide" data-act="wilt">しおれさせる(半日 ほうっておいた ことに する)</button><button type="button" class="btn wide" data-act="negtest">かまわない を すすめる(＋12時間)</button><div class="row">';
@@ -2805,16 +2805,16 @@ function settings(){
   }
   if(s.phase==="born"){
     var opt=function(k){var o='';for(var hh2=5;hh2<=23;hh2++)o+='<option value="'+hh2+'"'+(s.meals[k]===hh2?' selected':'')+'>'+hh2+'じ</option>';return o;};
-    h+='<h3>ごはんの じかん</h3><div class="list">';
+    h+='<h3>ご飯の 時間</h3><div class="list">';
     ["b","l","s","d","n"].forEach(function(k){h+='<div class="item"><span>'+MEALN[k]+'</span><select class="field" style="width:auto;min-height:44px" data-meal="'+k+'" aria-label="'+MEALN[k]+'の じかん">'+opt(k)+'</select></div>';});
-    h+='</div><div class="row"><button type="button" class="btn'+(s.meals.nOn?' on':'')+'" data-act="mealn" data-v="1">やしょく あり</button><button type="button" class="btn'+(!s.meals.nOn?' on':'')+'" data-act="mealn" data-v="0">やしょく なし</button></div>';
-    h+='<h3>じこくを おしえる</h3><div class="row"><button type="button" class="btn'+(s.hourly?' on':'')+'" data-act="hourly" data-v="1">1じかんごとに おしえる</button><button type="button" class="btn'+(!s.hourly?' on':'')+'" data-act="hourly" data-v="0">おしえない</button></div>';
+    h+='</div><div class="row"><button type="button" class="btn'+(s.meals.nOn?' on':'')+'" data-act="mealn" data-v="1">夜食 あり</button><button type="button" class="btn'+(!s.meals.nOn?' on':'')+'" data-act="mealn" data-v="0">夜食 なし</button></div>';
+    h+='<h3>時刻を 教える</h3><div class="row"><button type="button" class="btn'+(s.hourly?' on':'')+'" data-act="hourly" data-v="1">1時間ごとに 教える</button><button type="button" class="btn'+(!s.hourly?' on':'')+'" data-act="hourly" data-v="0">教えない</button></div>';
   }
-  ["rin","cat"].forEach(function(k){var o=s.sibs[k];if(o&&o.phase==="born")h+='<h3>'+(k==="rin"?'いもうと':'すえっこ')+'の なまえ</h3><div class="row"><input class="field" id="sibRen-'+k+'" type="text" maxlength="10" value="'+esc(o.name)+'" aria-label="なまえ" style="flex:1;width:auto;min-width:0"><button type="button" class="btn" data-act="sibren" data-v="'+k+'">かえる</button></div>';});
-  h+='<h3>やりなおし</h3>';
-  if(resetAsk)h+='<p>たまごから やりなおします。きろくは すべて きえます。</p><div class="row"><button type="button" class="btn warn" data-act="reset2">ほんとうに けす</button><button type="button" class="btn" data-act="resetcancel">やめる</button></div>';
-  else h+='<button type="button" class="btn warn wide" data-act="reset1">さいしょから やりなおす</button>';
-  h+='<button type="button" class="btn go wide" data-act="close">とじる</button>';
+  ["rin","cat"].forEach(function(k){var o=s.sibs[k];if(o&&o.phase==="born")h+='<h3>'+(k==="rin"?'いもうと':'すえっこ')+'の なまえ</h3><div class="row"><input class="field" id="sibRen-'+k+'" type="text" maxlength="10" value="'+esc(o.name)+'" aria-label="なまえ" style="flex:1;width:auto;min-width:0"><button type="button" class="btn" data-act="sibren" data-v="'+k+'">変える</button></div>';});
+  h+='<h3>やり直し</h3>';
+  if(resetAsk)h+='<p>たまごから やりなおします。きろくは すべて きえます。</p><div class="row"><button type="button" class="btn warn" data-act="reset2">本当に 消す</button><button type="button" class="btn" data-act="resetcancel">やめる</button></div>';
+  else h+='<button type="button" class="btn warn wide" data-act="reset1">最初から やり直す</button>';
+  h+='<button type="button" class="btn go wide" data-act="close">閉じる</button>';
   openSheet(h);
 }
 
@@ -2920,7 +2920,7 @@ document.addEventListener("click",function(e){
   else if(a==="negtest"){s.care.t=(s.care.t||Date.now())-12*3600000;if(s.care.t<1)s.care.t=1;save();closeSheet();lastAct=Date.now()-999999;nextNeg=0;applyMood();var nmq=neglectMood();if(nmq){setFace(nmq,6000);react(say(pick(NEG_LINE[nmq])));}cmToast("かまわない "+Math.round(neglectHrs())+"時間");}
   else if(a==="muchatest"){closeSheet();lastAct=Date.now();if(asleep)wake();showNode(mbNode());}
   else if(a==="aitoggle"){s.aiOff=(v==="1")?0:1;save();settings();}
-  else if(a==="aikeysave"){var _k=$("aiKeyIn")?$("aiKeyIn").value.trim():"";s.aiKey=_k;save();settings();cmToast(_k?"かぎを ほぞんしました":"かぎを けしました");}
+  else if(a==="aikeysave"){var _k=$("aiKeyIn")?$("aiKeyIn").value.trim():"";s.aiKey=_k;save();settings();cmToast(_k?"鍵を 保存しました":"かぎを けしました");}
   else if(a==="paradetest"){closeSheet();lastAct=Date.now();if(asleep)wake();paradeShow();}
   else if(a==="gagtest"){closeSheet();lastAct=Date.now();if(asleep)wake();gagShow();}
   else if(a==="wilt"){s.care.t=Date.now()-13*3600000;s.care.water=s.care.t;save();closeSheet();applyMood();}
@@ -2937,7 +2937,7 @@ document.addEventListener("click",function(e){
   else if(a==="share"){s.share=v==="1"?1:0;save();settings();if(s.share){cmToast("ON");sendUsage("open");}}
   else if(a==="noteview")noteView();
   else if(a==="notecopy")noteCopy();
-  else if(a==="noteclear")openSheet('<h2>なおすノート</h2><p>ぜんぶ けして いいですか?</p><div class="row"><button type="button" class="btn go" data-act="noteclear2">けす</button><button type="button" class="btn" data-act="noteview">やめる</button></div>');
+  else if(a==="noteclear")openSheet('<h2>なおすノート</h2><p>ぜんぶ けして いいですか?</p><div class="row"><button type="button" class="btn go" data-act="noteclear2">消す</button><button type="button" class="btn" data-act="noteview">やめる</button></div>');
   else if(a==="noteclear2"){s.note=[];save();noteView();}
   else if(a==="cmtest"){closeSheet();if(mv.busy)mv.pending=function(){cmShow(v||null);};else cmShow(v||null);}
   else if(a==="xmastest"){xmasForce=!xmasForce;applyScene();renderTop();closeSheet();if(xmasForce){setFace("happy",1500);xmasToast();}}
@@ -3914,7 +3914,7 @@ function adminRender(d){
   var h='<h2>かんりしゃ</h2>';
   if(!d||d.error){
     h+='<p>データを よみこめませんでした。'+(d&&d.error?'<br><span class="note">('+esc(String(d.error))+')</span>':'')+'</p>';
-    h+='<div class="row"><button type="button" class="btn" data-act="admin">もういちど</button><button type="button" class="btn" data-act="settings">もどる</button></div>';
+    h+='<div class="row"><button type="button" class="btn" data-act="admin">もういちど</button><button type="button" class="btn" data-act="settings">戻る</button></div>';
     openSheet(h);return;
   }
   var ppl=d.people||[];
@@ -3941,7 +3941,7 @@ function adminRender(d){
         +'</div>';
     });
   }
-  h+='<div class="row"><button type="button" class="btn" data-act="admin">さいしんに する</button><button type="button" class="btn" data-act="settings">もどる</button></div>';
+  h+='<div class="row"><button type="button" class="btn" data-act="admin">さいしんに する</button><button type="button" class="btn" data-act="settings">戻る</button></div>';
   openSheet(h);
 }
 
