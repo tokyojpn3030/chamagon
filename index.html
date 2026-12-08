@@ -589,7 +589,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-09 版V-AIモデル更新";
+var APP_VER="2026-12-09 版W-ねだり間隔";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=20;
 var ADMIN=/[?&]admin=1/.test(location.search);
 var TESTMODE=!/github\.io$/.test(location.hostname)||/[?&]test=1/.test(location.search);
@@ -886,7 +886,7 @@ function showNode(n){
 }
 function next(){
   if(s.phase!=="born")return;
-  if(prefix){var rr=prefix;prefix="";replyThen(rr);return;}
+  if(prefix){var rr=prefix;prefix="";nextWantAt=Math.max(nextWantAt,Date.now()+40000);replyThen(rr);return;}
   nextReal();
 }
 
