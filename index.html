@@ -589,8 +589,8 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-09 版R-AI";
-var GEMINI_MODEL="gemini-2.0-flash";var GEMINI_EMBED="";var AI_DAILY=20;
+var APP_VER="2026-12-09 版S-漢字";
+var GEMINI_MODEL="gemini-2.5-flash";var GEMINI_EMBED="";var AI_DAILY=20;
 var ADMIN=/[?&]admin=1/.test(location.search);
 var TESTMODE=!/github\.io$/.test(location.hostname)||/[?&]test=1/.test(location.search);
 var DEF={v:1,phase:"egg",egg:0,name:"ちゃまごん",born:0,pts:0,age:0,fs:1,me:null,people:[],talk:0,pet:0,typed:0,askMe:0,askP:0,nextMeAsk:3,nextPAsk:0,done:{},last:0,pid:1,calm:true,mem:{},wx:null,fr:{names:{},lastDay:0,last:""},care:{t:0,water:0},cnt:{talk:0,pet:0,play:0},omi:null,garden:[],memos:[],mid:1,wish:{p:[],on:{},lp:0,ann:0},seen:{},fseen:{},fday:{d:0,c:0},luckyDay:0,used:{},daily:{d:0,n:0,closed:0},gd:0,gdl:0,meals:{b:8,l:12,s:15,d:18,n:21,nOn:0},hourly:0,lastHour:0,accDay:0,sibs:{rin:{phase:"none"},cat:{phase:"none"}},ctry:{},goto:{},goIdx:0,goDay:0,goStarted:0,lastFlagV:0,hatDay:null,story:{i:0,d:0,tree:""},voice:0,note:[],cm:{d:0,n:0,last:""},taught:{},use:{opens:0,days:0,last:0,dlast:0},feel:{d:0,log:[]},xmasG:0,evG:"",share:1,devId:"",shareInit:0,ep1:0,ai:{d:0,n:0},aiKey:"",aiOff:0};
@@ -614,10 +614,11 @@ function L(b,t,c,a){return [b,t,c,a];}
 /* ひらがな→漢字(成長で量をふやす) */
 var KANJI_SCHOOL=[["おかあさん","お母さん"],["おとうさん","お父さん"],["ようちえん","幼稚園"],["がっこう","学校"],["だいすき","大好き"],["せんせい","先生"],["ともだち","友だち"],["たのしい","楽しい"],["うれしい","嬉しい"],["おおきい","大きい"],["ちいさい","小さい"],["なまえ","名前"],["きょうは","今日は"],["きょうも","今日も"],["きょうの","今日の"],["げんき","元気"]];
 var KANJI_ADULT=[["だいじょうぶ","大丈夫"],["おはなし","お話"],["たべもの","食べ物"],["たべる","食べる"],["あそぼう","遊ぼう"],["あそび","遊び"],["あそぶ","遊ぶ"],["おみず","お水"],["きもち","気持ち"],["じかん","時間"],["たいせつ","大切"],["いっしょ","一緒"],["ほんとう","本当"],["さみしい","寂しい"],["こころ","心"]];
-function kanjiMap(full){var m=KANJI_SCHOOL.concat(full?KANJI_ADULT:[]);m.sort(function(a,b){return b[0].length-a[0].length;});return m;}
+var KANJI_MORE=[["あした","明日"],["きのう","昨日"],["たのしみ","楽しみ"],["たのしく","楽しく"],["うれしく","嬉しく"],["かなしい","悲しい"],["おやすみ","お休み"],["やすむ","休む"],["たべた","食べた"],["たべて","食べて"],["のみもの","飲み物"],["わたし","私"],["ぼく","僕"],["だいじ","大事"],["いちばん","一番"],["ほんと","本当"],["かわいい","可愛い"],["おいしい","美味しい"],["びょういん","病院"],["おうち","お家"],["あさごはん","朝ごはん"],["ひるごはん","昼ごはん"],["ばんごはん","晩ごはん"],["ごはん","ご飯"],["おかね","お金"]];
+function kanjiMap(full){var m=KANJI_SCHOOL.concat(KANJI_ADULT).concat(KANJI_MORE);m.sort(function(a,b){return b[0].length-a[0].length;});return m;}
 function kanjify(x){
-  if(!x||s.age<6)return x;
-  var m=kanjiMap(s.age>=9),i;
+  if(!x||s.age<1)return x;
+  var m=kanjiMap(true),i;
   for(i=0;i<m.length;i++)x=x.split(m[i][0]).join(m[i][1]);
   return x;
 }
