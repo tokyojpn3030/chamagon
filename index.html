@@ -589,11 +589,12 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-09 版X-画面漢字2";
+var APP_VER="2026-12-09 版X2-管理ボタン常設";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=20;
 var ADMIN=/[?&]admin=1/.test(location.search);
+function isAdmin(){return ADMIN||(s&&s.adminDev);}
 var TESTMODE=!/github\.io$/.test(location.hostname)||/[?&]test=1/.test(location.search);
-var DEF={v:1,phase:"egg",egg:0,name:"ちゃまごん",born:0,pts:0,age:0,fs:1,me:null,people:[],talk:0,pet:0,typed:0,askMe:0,askP:0,nextMeAsk:3,nextPAsk:0,done:{},last:0,pid:1,calm:true,mem:{},wx:null,fr:{names:{},lastDay:0,last:""},care:{t:0,water:0},cnt:{talk:0,pet:0,play:0},omi:null,garden:[],memos:[],mid:1,wish:{p:[],on:{},lp:0,ann:0},seen:{},fseen:{},fday:{d:0,c:0},luckyDay:0,used:{},daily:{d:0,n:0,closed:0},gd:0,gdl:0,meals:{b:8,l:12,s:15,d:18,n:21,nOn:0},hourly:0,lastHour:0,accDay:0,sibs:{rin:{phase:"none"},cat:{phase:"none"}},ctry:{},goto:{},goIdx:0,goDay:0,goStarted:0,lastFlagV:0,hatDay:null,story:{i:0,d:0,tree:""},voice:0,note:[],cm:{d:0,n:0,last:""},taught:{},use:{opens:0,days:0,last:0,dlast:0},feel:{d:0,log:[]},xmasG:0,evG:"",share:1,devId:"",shareInit:0,ep1:0,ai:{d:0,n:0},aiKey:"",aiOff:0,aiLast:""};
+var DEF={v:1,phase:"egg",egg:0,name:"ちゃまごん",born:0,pts:0,age:0,fs:1,me:null,people:[],talk:0,pet:0,typed:0,askMe:0,askP:0,nextMeAsk:3,nextPAsk:0,done:{},last:0,pid:1,calm:true,mem:{},wx:null,fr:{names:{},lastDay:0,last:""},care:{t:0,water:0},cnt:{talk:0,pet:0,play:0},omi:null,garden:[],memos:[],mid:1,wish:{p:[],on:{},lp:0,ann:0},seen:{},fseen:{},fday:{d:0,c:0},luckyDay:0,used:{},daily:{d:0,n:0,closed:0},gd:0,gdl:0,meals:{b:8,l:12,s:15,d:18,n:21,nOn:0},hourly:0,lastHour:0,accDay:0,sibs:{rin:{phase:"none"},cat:{phase:"none"}},ctry:{},goto:{},goIdx:0,goDay:0,goStarted:0,lastFlagV:0,hatDay:null,story:{i:0,d:0,tree:""},voice:0,note:[],cm:{d:0,n:0,last:""},taught:{},use:{opens:0,days:0,last:0,dlast:0},feel:{d:0,log:[]},xmasG:0,evG:"",share:1,devId:"",shareInit:0,ep1:0,ai:{d:0,n:0},aiKey:"",aiOff:0,aiLast:"",adminDev:0};
 var s=load();
 function load(){
   var o={};
@@ -2772,7 +2773,7 @@ function resumeAll(){
 }
 function settings(){
   var h='<h2>設定</h2><p class="note" style="text-align:center;opacity:.7;margin-top:-6px">版 '+APP_VER+'</p>';
-  if(ADMIN){h+='<h3>管理者</h3><button type="button" class="btn go wide" data-act="admin">使った 様子を 見る</button><p class="note">みんなの 使った 様子(最後に使った日・回数・気持ち)を 見ます。</p>';
+  if(isAdmin()){h+='<h3>管理者</h3><button type="button" class="btn go wide" data-act="admin">使った 様子を 見る</button><p class="note">みんなの 使った 様子(最後に使った日・回数・気持ち)を 見ます。</p>';
     h+='<h3>AI(会話)</h3>';
     h+='<div class="row"><button type="button" class="btn'+(!s.aiOff?' on':'')+'" data-act="aitoggle" data-v="1">ON</button><button type="button" class="btn'+(s.aiOff?' on':'')+'" data-act="aitoggle" data-v="0">OFF</button></div>';
     h+='<p style="color:#b5651d;margin:4px 0">さいごのAI: '+esc(s.aiLast||"まだ")+'</p>';
@@ -2983,7 +2984,7 @@ function boot(){
   }else{
     startSession();resetSleep();
   }
-  if(ADMIN)setTimeout(adminOpen,350);
+  if(ADMIN){s.adminDev=1;save();setTimeout(adminOpen,350);}
 }
 
 /* ---------- phase E: voice, mic, seasonal / reminiscence / story topics ---------- */
