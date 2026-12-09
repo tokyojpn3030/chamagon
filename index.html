@@ -589,7 +589,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-09 版X3-管理画面漢字";
+var APP_VER="2026-12-09 版X4-端末表記";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=20;
 var ADMIN=/[?&]admin=1/.test(location.search);
 function isAdmin(){return ADMIN||(s&&s.adminDev);}
@@ -3757,7 +3757,7 @@ function sendUsage(kind,extra){
   if(!USAGE_URL||!(s.share))return;
   try{
     if(!s.devId){s.devId=(Date.now().toString(36)+Math.random().toString(36).slice(2,6)).slice(-6);save();}
-    var body={k:kind,who:"たんまつ-"+s.devId,opens:(s.use&&s.use.opens)||0,days:(s.use&&s.use.days)||0,last:(s.use&&s.use.last)||0,age:s.age};
+    var body={k:kind,who:"端末-"+s.devId,opens:(s.use&&s.use.opens)||0,days:(s.use&&s.use.days)||0,last:(s.use&&s.use.last)||0,age:s.age};
     if(kind==="feel"){var lg=(s.feel&&s.feel.log)||[],e=lg[lg.length-1]||{};body.feel=e.f||"";body.want=e.w||"";}
     if(extra){if(extra.q!=null)body.q=extra.q;if(extra.a!=null)body.a=extra.a;}
     fetch(USAGE_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)}).catch(function(){});
