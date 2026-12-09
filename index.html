@@ -589,7 +589,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-09 版W-ねだり間隔";
+var APP_VER="2026-12-09 版X-画面漢字2";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=20;
 var ADMIN=/[?&]admin=1/.test(location.search);
 var TESTMODE=!/github\.io$/.test(location.hostname)||/[?&]test=1/.test(location.search);
@@ -1094,7 +1094,7 @@ function hatch(){
 }
 function namingUI(){
   setBubble("うまれました! なまえを つけて あげてください。このままでも だいじょうぶです。",true);
-  $("choices").innerHTML='<input class="field" id="nameField" type="text" maxlength="10" value="'+esc(s.name)+'" aria-label="なまえ"><button type="button" class="main" data-act="name-ok">この なまえに する</button>';
+  $("choices").innerHTML='<input class="field" id="nameField" type="text" maxlength="10" value="'+esc(s.name)+'" aria-label="なまえ"><button type="button" class="main" data-act="name-ok">この 名前に する</button>';
 }
 function born(name){
   s.name=(name||"").trim()||"ちゃまごん";s.phase="born";s.born=Date.now();s.last=Date.now();s.gd=0;s.gdl=todayKey();s.age=0;s.care={t:Date.now(),water:Date.now()};save();
@@ -1589,7 +1589,7 @@ function tryVisit(n){
 function nameFriend(id){
   var h='<h2>おともだちの なまえ</h2><p>すきな なまえを いれてください。下から えらぶ ことも できます。</p><input class="field" id="frNameField" type="text" maxlength="10" aria-label="おともだちの なまえ"><div class="row">';
   FR[id].sug.forEach(function(x){h+='<button type="button" class="btn" data-act="frchip" data-v="'+x+'">'+x+'</button>';});
-  h+='</div><p class="note hide" id="frErr" style="color:var(--blush)">なまえを いれてください。</p><button type="button" class="btn go wide" data-act="frname-ok" data-v="'+id+'">この なまえに する</button><button type="button" class="btn wide" data-act="frname-cancel">あとで</button>';
+  h+='</div><p class="note hide" id="frErr" style="color:var(--blush)">なまえを いれてください。</p><button type="button" class="btn go wide" data-act="frname-ok" data-v="'+id+'">この 名前に する</button><button type="button" class="btn wide" data-act="frname-cancel">あとで</button>';
   openSheet(h);
 }
 $("friend").addEventListener("pointerdown",function(e){
@@ -1781,18 +1781,18 @@ function drawOmikuji(fromTalk){
 function omikujiSheet(fromTalk){
   if(fromTalk)pendingNext=true;
   var o=omikujiToday();
-  if(!o){openSheet('<h2>おみくじ</h2><p>1日に 1回 ひけます。</p><button type="button" class="btn go wide" data-act="omidraw">ひく</button><button type="button" class="btn wide" data-act="close">閉じる</button>');return;}
+  if(!o){openSheet('<h2>おみくじ</h2><p>1日に 1回 引けます。</p><button type="button" class="btn go wide" data-act="omidraw">引く</button><button type="button" class="btn wide" data-act="close">閉じる</button>');return;}
   var r=OMI[o.i];
-  openSheet('<h2>きょうの おみくじ</h2><div class="omi">'+r[0]+'</div><p style="text-align:center">('+r[1]+')</p><p>'+esc(o.m)+'</p><p>ラッキーカラー:'+esc(o.c)+'<br>ラッキーな もの:'+esc(o.it)+'</p>'+(s.luckyDay===todayKey()?'<p class="note">ラッキーな すがたを 見た ので、ひとつ よく なりました。</p>':'')+'<p class="note">つぎは あした ひけます。</p><button type="button" class="btn go wide" data-act="close">閉じる</button>');
+  openSheet('<h2>今日の おみくじ</h2><div class="omi">'+r[0]+'</div><p style="text-align:center">('+r[1]+')</p><p>'+esc(o.m)+'</p><p>ラッキーカラー:'+esc(o.c)+'<br>ラッキーな もの:'+esc(o.it)+'</p>'+(s.luckyDay===todayKey()?'<p class="note">ラッキーな 姿を 見た ので、ひとつ 良く なりました。</p>':'')+'<p class="note">次は 明日 引けます。</p><button type="button" class="btn go wide" data-act="close">閉じる</button>');
 }
 var SIGNS=[["やぎざ",1222,119],["みずがめざ",120,218],["うおざ",219,320],["おひつじざ",321,419],["おうしざ",420,520],["ふたござ",521,621],["かにざ",622,722],["ししざ",723,822],["おとめざ",823,922],["てんびんざ",923,1023],["さそりざ",1024,1122],["いてざ",1123,1221]];
 function signOf(m,d){var v=m*100+d;for(var i=1;i<SIGNS.length;i++){if(v>=SIGNS[i][1]&&v<=SIGNS[i][2])return i;}return 0;}
 var URA=["だれかと すこし おはなし すると、こころが かるく なる ひ","まどの そとを みると、すてきな はっけんが ありそう","あたたかい のみものが しあわせを はこんで くれる ひ","ありがとうを いうと、えがおが ふえる ひ","むかしの たのしい おもいでを おもいだすと いい ひ","ゆっくり いきを すうと、きもちが ととのう ひ","すきな うたを くちずさむと、うんが あがる ひ","てがみや メッセージに いい しらせが ありそう","ちいさな ことに わらえる ひ。にっこりを たいせつに","おひるねで いい ゆめが みられそう","だれかの やさしさに きづける ひ","あたらしい ことばを ひとつ おぼえると いい ひ","いろの きれいな ものを みると げんきが でる ひ","なつかしい ひとから れんらくが ありそう","のんびり すごすほど いい ことが ある ひ","ちゃまごんを なでると、もっと いい ひに なる ひ"];
 function uranaiSheet(fromTalk){
   if(fromTalk)pendingNext=true;
-  if(!s.me){openSheet('<h2>きょうの うらない</h2><p>うらないには、たんじょうびが ひつようです。</p><button type="button" class="btn go wide" data-act="uraaddme">たんじょうびを いれる</button><button type="button" class="btn wide" data-act="close">閉じる</button>');return;}
+  if(!s.me){openSheet('<h2>今日の 占い</h2><p>占いには、誕生日が 必要です。</p><button type="button" class="btn go wide" data-act="uraaddme">誕生日を 入れる</button><button type="button" class="btn wide" data-act="close">閉じる</button>');return;}
   var si=signOf(s.me.m,s.me.d),h=(todayKey()*7+si*977)%100003,msg=URA[h%URA.length],stars=3+(Math.floor(h/7)%3),times=["あさ","おひる","おやつの じかん","ゆうがた","よる"];
-  openSheet('<h2>きょうの うらない</h2><p style="text-align:center;font-size:1.2rem;font-weight:700">'+SIGNS[si][0]+'</p><div class="stars">'+"★★★★★".slice(0,stars)+'<span style="color:var(--line)">'+"★★★★★".slice(stars)+'</span></div><p>'+msg+'</p><p>ラッキータイム:'+times[Math.floor(h/13)%times.length]+'</p><button type="button" class="btn go wide" data-act="close">閉じる</button>');
+  openSheet('<h2>今日の 占い</h2><p style="text-align:center;font-size:1.2rem;font-weight:700">'+SIGNS[si][0]+'</p><div class="stars">'+"★★★★★".slice(0,stars)+'<span style="color:var(--line)">'+"★★★★★".slice(stars)+'</span></div><p>'+msg+'</p><p>ラッキータイム:'+times[Math.floor(h/13)%times.length]+'</p><button type="button" class="btn go wide" data-act="close">閉じる</button>');
 }
 
 /* ---------- garden ---------- */
@@ -1855,20 +1855,20 @@ function reactLong(t){var r=$("react");r.classList.add("long");react(t);setTimeo
 
 /* ---------- memos ---------- */
 function memoSheet(){
-  var h='<h2>おぼえがき</h2><button type="button" class="btn go wide" data-act="memonew">あたらしく かく</button><div class="list">';
+  var h='<h2>覚え書き</h2><button type="button" class="btn go wide" data-act="memonew">新しく 書く</button><div class="list">';
   var list=s.memos.slice().sort(function(a,b){return (a.done-b.done)||((a.due||99999999)-(b.due||99999999));});
   if(!list.length)h+='<p class="note">まだ ありません。「おぼえて あした むすめが くる」のように 文字で 話しかけても おぼえます。</p>';
   list.forEach(function(m){
-    h+='<div class="memo'+(m.done?' dn':'')+'"><span>'+esc(m.text)+'</span><span class="note">'+keyLabel(m.due)+(m.done?' ・ すみ':'')+'</span><div class="row"><button type="button" class="btn" data-act="memodone" data-v="'+m.id+'">'+(m.done?'もどす':'すんだ')+'</button><button type="button" class="btn" data-act="memoedit" data-v="'+m.id+'">直す</button><button type="button" class="btn warn" data-act="memodel" data-v="'+m.id+'">消す</button></div></div>';
+    h+='<div class="memo'+(m.done?' dn':'')+'"><span>'+esc(m.text)+'</span><span class="note">'+keyLabel(m.due)+(m.done?' ・ 済み':'')+'</span><div class="row"><button type="button" class="btn" data-act="memodone" data-v="'+m.id+'">'+(m.done?'戻す':'済んだ')+'</button><button type="button" class="btn" data-act="memoedit" data-v="'+m.id+'">直す</button><button type="button" class="btn warn" data-act="memodel" data-v="'+m.id+'">消す</button></div></div>';
   });
-  h+='</div><p class="note">きげんの 日と 前の日に、ちゃまごんが おしえます(アプリを ひらいた ときに)。声で のこす 機能は、あとで 入ります。</p><button type="button" class="btn wide" data-act="close">閉じる</button>';
+  h+='</div><p class="note">期限の 日と 前の日に、ちゃまごんが 教えます(アプリを 開いた ときに)。声で 残す 機能は、あとで 入ります。</p><button type="button" class="btn wide" data-act="close">閉じる</button>';
   openSheet(h);
 }
 function memoEdit(id){
   var m=id?s.memos.filter(function(x){return String(x.id)===String(id);})[0]:null,due=m&&m.due?String(m.due):"",dv=due?due.slice(0,4)+"-"+due.slice(4,6)+"-"+due.slice(6,8):"";
   var h='<h2>'+(m?'おぼえがきを なおす':'あたらしい おぼえがき')+'</h2><input class="field" id="memoText" type="text" maxlength="40" value="'+(m?esc(m.text):'')+'" aria-label="おぼえがき"><h3>きげん</h3><div class="row">';
   [["きょう",0],["あした",1],["あさって",2]].forEach(function(o){h+='<button type="button" class="btn" data-act="memoq" data-v="'+o[1]+'">'+o[0]+'</button>';});
-  h+='<button type="button" class="btn" data-act="memoq" data-v="x">なし</button></div><input class="field" id="memoDate" type="date" value="'+dv+'" aria-label="きげんの 日"><p class="note hide" id="memoErr" style="color:var(--blush)">おぼえがきを いれてください。</p><button type="button" class="btn go wide" data-act="memosave" data-v="'+(m?m.id:'')+'">ほぞん する</button><button type="button" class="btn wide" data-act="memoback">戻る</button>';
+  h+='<button type="button" class="btn" data-act="memoq" data-v="x">無し</button></div><input class="field" id="memoDate" type="date" value="'+dv+'" aria-label="期限の 日"><p class="note hide" id="memoErr" style="color:var(--blush)">覚え書きを 入れてください。</p><button type="button" class="btn go wide" data-act="memosave" data-v="'+(m?m.id:'')+'">保存 する</button><button type="button" class="btn wide" data-act="memoback">戻る</button>';
   openSheet(h);
 }
 function memoSave(id){
@@ -1925,13 +1925,13 @@ function wishReply(){
 }
 function wishSheet(fromTalk){
   if(fromTalk)pendingNext=true;
-  var h='<h2>こう なって ほしい</h2><p class="note">おねがいは よるに まとめて、つぎの 日に 1日 3つまで とりこみます。</p><h3>よびかた</h3><div class="row"><input class="field" id="wCall" type="text" maxlength="10" placeholder="よんで ほしい なまえ" aria-label="よんで ほしい なまえ" style="flex:1;width:auto;min-width:0"><button type="button" class="btn" data-act="wcall">これで よんで</button></div><h3>えらぶ</h3><div class="grid" style="grid-template-columns:1fr 1fr">';
+  var h='<h2>こうなって欲しい</h2><p class="note">お願いは 夜に まとめて、次の 日に 1日 3つまで 取り込みます。</p><h3>呼び方</h3><div class="row"><input class="field" id="wCall" type="text" maxlength="10" placeholder="呼んで 欲しい 名前" aria-label="呼んで 欲しい 名前" style="flex:1;width:auto;min-width:0"><button type="button" class="btn" data-act="wcall">これで 呼んで</button></div><h3>選ぶ</h3><div class="grid" style="grid-template-columns:1fr 1fr">';
   WPRE.forEach(function(w,i){h+='<button type="button" class="btn" data-act="wpre" data-v="'+i+'">'+w[2]+'</button>';});
-  h+='</div><h3>そのほかの おねがい</h3><div class="row"><input class="field" id="wFree" type="text" maxlength="40" placeholder="れい:うたを たくさん うたって" aria-label="そのほかの おねがい" style="flex:1;width:auto;min-width:0"><button type="button" class="btn" data-act="wfree">つたえる</button></div><p class="note hide" id="wMsg"></p>';
+  h+='</div><h3>その他の お願い</h3><div class="row"><input class="field" id="wFree" type="text" maxlength="40" placeholder="例:歌を たくさん 歌って" aria-label="その他の お願い" style="flex:1;width:auto;min-width:0"><button type="button" class="btn" data-act="wfree">伝える</button></div><p class="note hide" id="wMsg"></p>';
   var p=s.wish.p;
-  h+='<h3>きょうの おねがい('+p.length+')</h3><div class="list">';
+  h+='<h3>今日の お願い('+p.length+')</h3><div class="list">';
   if(!p.length)h+='<p class="note">まだ ありません。</p>';
-  p.forEach(function(w,i){h+='<div class="item"><span>'+esc(w.label)+'</span><button type="button" class="btn warn" data-act="wcancel" data-v="'+i+'">とりけす</button></div>';});
+  p.forEach(function(w,i){h+='<div class="item"><span>'+esc(w.label)+'</span><button type="button" class="btn warn" data-act="wcancel" data-v="'+i+'">取り消す</button></div>';});
   h+='</div><h3>おぼえた おねがい</h3><div class="list">';
   var ks=Object.keys(s.wish.on);
   if(!ks.length)h+='<p class="note">まだ ありません。</p>';
@@ -1971,7 +1971,7 @@ var JOKES=["ふとんが ふっとんだ!","アルミかんの うえに ある 
 
 /* ---------- menu & zukan ---------- */
 function menuSheet(){
-  openSheet('<h2>楽しみ</h2><div class="grid" style="grid-template-columns:1fr 1fr"><button type="button" class="btn" data-act="omi">おみくじ</button><button type="button" class="btn" data-act="ura">うらない</button><button type="button" class="btn" data-act="memo">おぼえがき</button><button type="button" class="btn" data-act="wish">こう なって ほしい</button><button type="button" class="btn" data-act="zukan">ずかん</button><button type="button" class="btn" data-act="janken">じゃんけん</button><button type="button" class="btn" data-act="oyatsu">おやつを あげる</button></div><p class="note">おはなの たねは、へやの したの つちを タッチすると うえられます。</p><button type="button" class="btn go wide" data-act="close">閉じる</button>');
+  openSheet('<h2>楽しみ</h2><div class="grid" style="grid-template-columns:1fr 1fr"><button type="button" class="btn" data-act="omi">おみくじ</button><button type="button" class="btn" data-act="ura">占い</button><button type="button" class="btn" data-act="memo">覚え書き</button><button type="button" class="btn" data-act="wish">こうなって欲しい</button><button type="button" class="btn" data-act="zukan">図鑑</button><button type="button" class="btn" data-act="janken">じゃんけん</button><button type="button" class="btn" data-act="oyatsu">おやつを あげる</button></div><p class="note">お花の 種は、部屋の 下の 土を タッチすると 植えられます。</p><button type="button" class="btn go wide" data-act="close">閉じる</button>');
 }
 function jankenAsk(){
   finishTalk();
@@ -2193,9 +2193,9 @@ function rokuyoIdx(d){
 function rokuyoSheet(){
   var ri=rokuyoIdx(),h='<h2>きょうは '+(ri>=0?ROKU[ri]+'('+ROKU_K[ri]+')':'')+'</h2>';
   if(ri>=0)h+='<p>'+ROKU_M[ri]+'</p>';
-  h+='<h3>六曜の いみ</h3><div class="list">';
+  h+='<h3>六曜の 意味</h3><div class="list">';
   ROKU.forEach(function(r,i){h+='<div class="item"'+(i===ri?' style="border-color:var(--mint-deep);border-width:2px"':'')+'><span><b>'+r+'</b>('+ROKU_K[i]+')<br><span class="note">'+ROKU_M[i]+'</span></span></div>';});
-  h+='</div><p class="note">むかしからの いいつたえです。</p><button type="button" class="btn go wide" data-act="close">閉じる</button>';
+  h+='</div><p class="note">昔からの 言い伝えです。</p><button type="button" class="btn go wide" data-act="close">閉じる</button>';
   openSheet(h);
 }
 var WD=["日","月","火","水","木","金","土"];
@@ -2433,7 +2433,7 @@ function sibHatch(k){
     var o=s.sibs[k];o.phase="born";o.gd0=s.gd;o.born=Date.now();if(!o.name)o.name=SIB[k].def;save();
     renderSibEggs();buildSib(k);
     sheetLocked=true;
-    openSheet('<h2>うまれました!</h2><p>'+(k==="rin"?'いもうと':'すえっこ')+'が うまれました。なまえを つけて あげてください。このままでも だいじょうぶです。</p><input class="field" id="sibName" type="text" maxlength="10" value="'+esc(o.name)+'" aria-label="なまえ"><button type="button" class="btn go wide" data-act="sibname" data-v="'+k+'">この なまえに する</button>');
+    openSheet('<h2>うまれました!</h2><p>'+(k==="rin"?'いもうと':'すえっこ')+'が うまれました。なまえを つけて あげてください。このままでも だいじょうぶです。</p><input class="field" id="sibName" type="text" maxlength="10" value="'+esc(o.name)+'" aria-label="なまえ"><button type="button" class="btn go wide" data-act="sibname" data-v="'+k+'">この 名前に する</button>');
   },700);
 }
 function sibNamed(k,name){
@@ -2799,7 +2799,7 @@ function settings(){
     h+='<p>ひらいた回数 '+(U.opens||0)+'回 ・ つかった日数 '+(U.days||0)+'日 ・ さいきん '+lds+'</p>';
     var FL=(s.feel&&s.feel.log)||[],fc={'たのしい':0,'ふつう':0,'つまらない':0};FL.forEach(function(e){if(fc[e.f]!=null)fc[e.f]++;});
     if(FL.length)h+='<p>きもち … たのしい '+fc['たのしい']+' ・ ふつう '+fc['ふつう']+' ・ つまらない '+fc['つまらない']+'</p>';
-    h+='<h3>直すノート</h3><button type="button" class="btn wide" data-act="noteview">ノートを みる ('+((s.note||[]).length)+')</button><p class="note">ちゃまごんの へんじが へんだった ときは、へやの ひだりしたの まるい ボタンを おしてね。あとで ここで 見かえせます。</p>';
+    h+='<h3>直すノート</h3><button type="button" class="btn wide" data-act="noteview">ノートを 見る ('+((s.note||[]).length)+')</button><p class="note">ちゃまごんの 返事が 変だった ときは、部屋の 左下の 丸い ボタンを 押してね。あとで ここで 見返せます。</p>';
     h+='<h3>起動</h3>';
     h+='<div class="row"><button type="button" class="btn'+(s.share?' on':'')+'" data-act="share" data-v="1">ON</button><button type="button" class="btn'+(!s.share?' on':'')+'" data-act="share" data-v="0">OFF</button></div>';
     if(TESTMODE){h+='<h3>確認用</h3><button type="button" class="btn wide" data-act="d1">1日 すすめる</button><button type="button" class="btn wide" data-act="d14">2週間 すすめる</button><button type="button" class="btn wide" data-act="eggt">たまごの じかんを すすめる</button><button type="button" class="btn wide" data-act="rbike">バイクに のせる</button><button type="button" class="btn wide" data-act="rcart">リアカーに のせる</button><button type="button" class="btn wide" data-act="cmtest">出張買取CM を みる</button><button type="button" class="btn wide" data-act="paradetest">家族パレードを みる</button><button type="button" class="btn wide" data-act="gagtest">ギャグを みる</button><button type="button" class="btn wide" data-act="xmastest">クリスマスを みる(ON/OFF)</button><button type="button" class="btn wide" data-act="evt" data-v="bonenkai">忘年会を みる</button><button type="button" class="btn wide" data-act="evt" data-v="omisoka">大晦日・紅白を みる</button><button type="button" class="btn wide" data-act="evt" data-v="oshogatsu">お正月を みる</button><button type="button" class="btn wide" data-act="evt" data-v="seijin">成人の日を みる</button><button type="button" class="btn wide" data-act="evoff">イベント OFF</button><button type="button" class="btn wide" data-act="frtest">おともだちを よぶ</button><button type="button" class="btn wide" data-act="wanttest">おねがいを ださせる</button><button type="button" class="btn wide" data-act="muchatest">むちゃぶりを みる</button><button type="button" class="btn wide" data-act="htest">へんしん させる</button><button type="button" class="btn wide" data-act="gtest">きんいろに へんしん させる</button><button type="button" class="btn wide" data-act="flowtest">おはなを 1日 そだてる</button><button type="button" class="btn wide" data-act="wishtest">おねがいを すぐ まとめる</button><button type="button" class="btn wide" data-act="wilt">しおれさせる(半日 ほうっておいた ことに する)</button><button type="button" class="btn wide" data-act="negtest">かまわない を すすめる(＋12時間)</button><div class="row">';
