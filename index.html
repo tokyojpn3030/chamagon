@@ -589,7 +589,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-09 版X2-管理ボタン常設";
+var APP_VER="2026-12-09 版X3-管理画面漢字";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=20;
 var ADMIN=/[?&]admin=1/.test(location.search);
 function isAdmin(){return ADMIN||(s&&s.adminDev);}
@@ -3732,7 +3732,7 @@ function noteView(){
     h+='<div class="row"><button type="button" class="btn" data-act="notecopy">ぜんぶ コピー</button><button type="button" class="btn" data-act="noteclear">ぜんぶ けす</button></div>';
     n.forEach(function(e){
       var d=new Date(e.t),dt=(d.getMonth()+1)+"/"+d.getDate()+" "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2);
-      h+='<div class="item" style="flex-direction:column;align-items:flex-start;gap:2px"><span style="font-size:.8rem;color:#8a8f99">'+dt+' ・ '+noteLabel(e.k)+'</span>'+(e.q?'<span>ちゃまごん:「'+esc(e.q)+'」</span>':'')+(e.a?'<span>こたえ:「'+esc(e.a)+'」</span>':'')+'</div>';
+      h+='<div class="item" style="flex-direction:column;align-items:flex-start;gap:2px"><span style="font-size:.8rem;color:#4a6fa5">'+dt+' ・ '+noteLabel(e.k)+'</span>'+(e.q?'<span>ちゃまごん:「'+esc(e.q)+'」</span>':'')+(e.a?'<span>こたえ:「'+esc(e.a)+'」</span>':'')+'</div>';
     });
   }
   openSheet(h);
@@ -3915,37 +3915,37 @@ function adminOpen(){
   setTimeout(function(){if(!done)adminRender({error:"じかんぎれ(窓口を 新しく デプロイしたか 確認してね)"});},12000);
 }
 function adminRender(d){
-  var h='<h2>かんりしゃ</h2>';
+  var h='<h2>管理者</h2>';
   if(!d||d.error){
-    h+='<p>データを よみこめませんでした。'+(d&&d.error?'<br><span class="note">('+esc(String(d.error))+')</span>':'')+'</p>';
-    h+='<div class="row"><button type="button" class="btn" data-act="admin">もういちど</button><button type="button" class="btn" data-act="settings">戻る</button></div>';
+    h+='<p>データを 読み込めませんでした。'+(d&&d.error?'<br><span class="note">('+esc(String(d.error))+')</span>':'')+'</p>';
+    h+='<div class="row"><button type="button" class="btn" data-act="admin">もう一度</button><button type="button" class="btn" data-act="settings">戻る</button></div>';
     openSheet(h);return;
   }
   var ppl=d.people||[];
-  if(!ppl.length){h+='<p>まだ きろくが ありません。</p>';}
+  if(!ppl.length){h+='<p>まだ 記録が ありません。</p>';}
   else{
     ppl.forEach(function(p){
       h+='<div class="item" style="flex-direction:column;align-items:flex-start;gap:3px">'
         +'<b>'+esc(String(p.who||"?"))+'</b>'
-        +'<span>さいきん つかった: '+esc(String(p.last||"ーー"))+'</span>'
-        +'<span>きろくの かず: '+(p.count||0)+'回</span>'
-        +((p.opens!==""&&p.opens!=null)?'<span>ひらいた回数: '+esc(String(p.opens))+' ・ 日数: '+esc(String(p.days||""))+'</span>':'')
-        +(p.feel?'<span>きもち: '+esc(String(p.feel))+(p.want?' / ほしい: '+esc(String(p.want)):'')+'</span>':'')
+        +'<span>最近 使った: '+esc(String(p.last||"ーー"))+'</span>'
+        +'<span>記録の 数: '+(p.count||0)+'回</span>'
+        +((p.opens!==""&&p.opens!=null)?'<span>開いた回数: '+esc(String(p.opens))+' ・ 日数: '+esc(String(p.days||""))+'</span>':'')
+        +(p.feel?'<span>気持ち: '+esc(String(p.feel))+(p.want?' / 欲しい: '+esc(String(p.want)):'')+'</span>':'')
         +'</div>';
     });
   }
   var notes=d.notes||[];
   if(notes.length){
-    h+='<h3>へんだった ところ</h3>';
+    h+='<h3>変だった ところ</h3>';
     notes.forEach(function(nt){
       h+='<div class="item" style="flex-direction:column;align-items:flex-start;gap:2px">'
-        +'<span style="font-size:.8rem;color:#8a8f99">'+esc(String(nt.when||""))+' ・ '+esc(String(nt.who||""))+'</span>'
+        +'<span style="font-size:.8rem;color:#4a6fa5">'+esc(String(nt.when||""))+' ・ '+esc(String(nt.who||""))+'</span>'
         +(nt.q?'<span>ちゃまごん:「'+esc(String(nt.q))+'」</span>':'')
         +(nt.a?'<span>ボタン: '+esc(String(nt.a))+'</span>':'')
         +'</div>';
     });
   }
-  h+='<div class="row"><button type="button" class="btn" data-act="admin">さいしんに する</button><button type="button" class="btn" data-act="settings">戻る</button></div>';
+  h+='<div class="row"><button type="button" class="btn" data-act="admin">最新に する</button><button type="button" class="btn" data-act="settings">戻る</button></div>';
   openSheet(h);
 }
 
