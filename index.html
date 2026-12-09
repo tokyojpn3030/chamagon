@@ -589,7 +589,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-09 版X5-管理まとめ";
+var APP_VER="2026-12-09 版X6-AIリンク";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=20;
 var ADMIN=/[?&]admin=1/.test(location.search);
 function isAdmin(){return ADMIN||(s&&s.adminDev);}
@@ -2970,6 +2970,9 @@ $("write").addEventListener("submit",function(e){e.preventDefault();var i=$("msg
 
 function boot(){
   if(s&&s.phase&&s.shareInit!==1){s.share=1;s.shareInit=1;save();}
+  var _akm=location.search.match(/[?&]aikey=([^&]+)/);
+  if(_akm){try{var _k=decodeURIComponent(_akm[1]).trim();if(_k){s.aiKey=_k;save();setTimeout(function(){cmToast("AIが つかえます");},700);}}catch(e){}
+    if(history&&history.replaceState)history.replaceState(null,"",location.pathname);}
   setTimeout(function(){if(typeof buildSibs==="function")buildSibs();},300);
   if(s.phase==="born"&&!s.gdl&&!s.gd){s.gd=AGE_DAYS[Math.min(9,s.age)]||0;s.gdl=todayKey();save();}
   applyFs();applyScene();ballX=-($("room").clientWidth/2-32)*0.4;placeBall();renderTop();setSaid("");
