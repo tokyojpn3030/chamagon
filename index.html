@@ -589,7 +589,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-09 版X4-端末表記";
+var APP_VER="2026-12-09 版X5-管理まとめ";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=20;
 var ADMIN=/[?&]admin=1/.test(location.search);
 function isAdmin(){return ADMIN||(s&&s.adminDev);}
@@ -3921,7 +3921,10 @@ function adminRender(d){
     h+='<div class="row"><button type="button" class="btn" data-act="admin">もう一度</button><button type="button" class="btn" data-act="settings">戻る</button></div>';
     openSheet(h);return;
   }
-  var ppl=d.people||[];
+  function pretty(w){w=String(w||"?");w=w.replace(/^たんまつ-/,"端末-");if(w==="じぶん")w="自分";return w;}
+  var raw=d.people||[],pm={},po=[];
+  raw.forEach(function(p){var k=pretty(p.who);if(!pm[k]){pm[k]={who:k,count:0,last:"",opens:"",days:"",feel:"",want:"",_o:-1};po.push(k);}var m=pm[k];m.count+=(p.count||0);var ov=parseInt(p.opens,10);if(isNaN(ov))ov=-1;if(ov>=m._o){m._o=ov;if(p.last)m.last=p.last;if(p.opens!==""&&p.opens!=null)m.opens=p.opens;if(p.days)m.days=p.days;}if(p.feel)m.feel=p.feel;if(p.want)m.want=p.want;if(!m.last&&p.last)m.last=p.last;});
+  var ppl=po.map(function(k){return pm[k];});
   if(!ppl.length){h+='<p>まだ 記録が ありません。</p>';}
   else{
     ppl.forEach(function(p){
@@ -3939,7 +3942,7 @@ function adminRender(d){
     h+='<h3>変だった ところ</h3>';
     notes.forEach(function(nt){
       h+='<div class="item" style="flex-direction:column;align-items:flex-start;gap:2px">'
-        +'<span style="font-size:.8rem;color:#4a6fa5">'+esc(String(nt.when||""))+' ・ '+esc(String(nt.who||""))+'</span>'
+        +'<span style="font-size:.8rem;color:#4a6fa5">'+esc(String(nt.when||""))+' ・ '+esc(pretty(nt.who))+'</span>'
         +(nt.q?'<span>ちゃまごん:「'+esc(String(nt.q))+'」</span>':'')
         +(nt.a?'<span>ボタン: '+esc(String(nt.a))+'</span>':'')
         +'</div>';
