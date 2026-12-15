@@ -589,7 +589,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-15 版X8-羽と会話なおし";
+var APP_VER="2026-12-16 版X9-会話キャッチボール";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=20;
 var ADMIN=/[?&]admin=1/.test(location.search);
 function isAdmin(){return ADMIN||(s&&s.adminDev);}
@@ -873,7 +873,7 @@ function addPts(n,now){
 
 /* ---------- talk engine ---------- */
 function showNode(n){
-  cur=n;mode="node";
+  cur=n;mode="node";holdReply=false;
   if(n.onShow)n.onShow();
   var tx=say(n.text,n.vars);if(n.greet&&wv("call"))tx=wv("call")+"、"+tx;
   if(n.isNew&&stage()>=1&&Math.random()<0.6&&!/^(ねえ|あのね|そういえば)/.test(tx))tx=(stage()>=3?"ところで、":pick(["そういえばね、","ねえねえ、","あのね、"]))+tx;
@@ -928,7 +928,7 @@ function askNode(){
 }
 function emote(){anim("hop",500);}
 function choose(i){
-  if(!cur||mode!=="node")return;
+  if(!cur||mode!=="node")return;holdReply=false;
   var c=cur.ch[i],ctx=cur;if(!c)return;
   sessActs++;s.talk++;setSaid(c[0]);
   if(typeof th!=="undefined"&&th)th.ex=(th.ex||0)+1;
@@ -976,7 +976,7 @@ function sendTyped(t){
   t=t.replace(/\s+/g," ").trim();
   if(!t||s.phase!=="born")return;
   sessActs++;s.talk++;s.typed++;setSaid(t);
-  care("talk");s.cnt.talk+=2;berry(true);
+  care("talk");s.cnt.talk+=2;berry(true);holdReply=true;
   if(/なんじ|何時/.test(t)){var dq=new Date(),hq=dq.getHours(),mq=dq.getMinutes();prefix=say(L(hq+"…じ!","いま "+hq+"じ "+mq+"ふん だよ!","いまは "+hq+"じ "+mq+"ふん だよ","今は"+hq+"時"+mq+"分です"));addPts(2);next();return;}
   var mm=t.match(/^(?:おぼえて|覚えて|メモ)(?:て)?[\s、。:：]*(.+)$/);
   if(mm&&!(cur&&cur.teach)){prefix=memoFromText(mm[1]);setFace("happy",1600);addPts(4);next();return;}
@@ -2114,13 +2114,14 @@ function randomTopic(){
   s.used[t.id]=tk;save();
   var rn0=asNode(t,true);rn0.id=t.id;return rn0;
 }
-var replyTok=0;
+var replyTok=0;var holdReply=false;
 function replyThen(r){
   cur=null;mode="reply";setBubble(r,false);setChoices([]);
   var tok=++replyTok,w=0;
   (function chk(){
     if(mode!=="reply"||tok!==replyTok)return;
     if(speaking&&w<100){w++;setTimeout(chk,150);return;}
+    if(holdReply){holdReply=false;return;}
     setTimeout(function(){if(mode==="reply"&&tok===replyTok)nextReal();},1500);
   })();
 }
