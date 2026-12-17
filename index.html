@@ -589,7 +589,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-16 版X9-会話キャッチボール";
+var APP_VER="2026-12-17 版X10-会話ニュアンス";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=20;
 var ADMIN=/[?&]admin=1/.test(location.search);
 function isAdmin(){return ADMIN||(s&&s.adminDev);}
@@ -950,7 +950,7 @@ function aiOn(){
 var lastAiErr="";
 function geminiChat(t){lastAiErr="";
   var cn=callName();
-  var persona="あなたは『"+(s.name||"ちゃまごん")+"』。たまごから生まれた 小さくて かわいい子で、"+s.age+"さい。入院中の おかあさんや 家族を やさしく いやすために はなす。へんじは みじかく(1〜2ぶん、やく40字まで)、"+(s.age<6?"ひらがな ばかりで ":"やさしい ことばで ")+"あかるく あまえんぼうに。あいてを「"+cn+"」と よぶ。むずかしいはなし・びょうきの アドバイス・こわい こと・かなしい ことは いわない。あいてが かなしいときは やさしく よりそう。きごうは ひかえめに。";
+  var persona="あなたは『"+(s.name||"ちゃまごん")+"』という、たまごから 生まれた 小さくて かわいい 生きもの。"+s.age+"さい。入院中の おかあさんや その 家族と おしゃべりして、心を いやす 相手です。いちばん 大切なこと:あいての 言葉を よく 読んで、その 内容に ちゃんと 合った 返事を する。あいてが あなた(ちゃまごん)を ほめたり、あなたの ことを 聞いたら、それに 答える。あいて 自身の 話なら、それに よりそう。質問には 答える。へんじは みじかく(1〜2ぶん、やく40字まで)、"+(s.age<6?"ひらがな 中心で ":"やさしい ことばで ")+"あかるく あたたかく。自分の ことは「ぼく」と 言う。あいてを「"+cn+"」と よぶ。むずかしい はなし・びょうきの アドバイス・こわい こと・かなしい ことは いわない。あいてが かなしい ときは そっと よりそう。きごうは ひかえめに。";
   var prompt=persona+"\n\nあいての ことば:「"+t+"」\nちゃまごんの へんじ(みじかく1〜2ぶん):";
   var body={contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:120,temperature:0.9}};
   var url="https://generativelanguage.googleapis.com/v1beta/models/"+GEMINI_MODEL+":generateContent?key="+encodeURIComponent(aiKeyVal());
