@@ -589,7 +589,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-17 版X10-会話ニュアンス";
+var APP_VER="2026-12-17 版X11-設定を漢字に";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=20;
 var ADMIN=/[?&]admin=1/.test(location.search);
 function isAdmin(){return ADMIN||(s&&s.adminDev);}
@@ -2209,7 +2209,7 @@ function renderClock(){
 setInterval(renderClock,20000);
 
 /* meals */
-var MEALN={b:"あさごはん",l:"ひるごはん",s:"おやつ",d:"ばんごはん",n:"やしょく"};
+var MEALN={b:"朝ごはん",l:"昼ごはん",s:"おやつ",d:"晩ごはん",n:"夜食"};
 var MENU={
  wa:{b:{n:"ごはん・おみそしる・のり・なっとう",it:["rice","miso","nori","natto"],ut:"hashi",fx:"natto"},l:{n:"おにぎりと てんぷらうどん",it:["onigiri","udon"],ut:"hashi",fx:"udon"},d:{n:"カレーライス",it:["curry"],ut:"spoon",fx:"curry"}},
  yo:{b:{n:"トーストと ぎゅうにゅう",it:["toast","milk"],ut:"hand",fx:"toast"},l:{n:"パスタ",it:["pasta"],ut:"fork",fx:"pasta"},d:{n:"ステーキ",it:["steak"],ut:"fork",fx:"steak"}},
@@ -2777,17 +2777,17 @@ function settings(){
   if(isAdmin()){h+='<h3>管理者</h3><button type="button" class="btn go wide" data-act="admin">使った 様子を 見る</button><p class="note">みんなの 使った 様子(最後に使った日・回数・気持ち)を 見ます。</p>';
     h+='<h3>AI(会話)</h3>';
     h+='<div class="row"><button type="button" class="btn'+(!s.aiOff?' on':'')+'" data-act="aitoggle" data-v="1">ON</button><button type="button" class="btn'+(s.aiOff?' on':'')+'" data-act="aitoggle" data-v="0">OFF</button></div>';
-    h+='<p style="color:#b5651d;margin:4px 0">さいごのAI: '+esc(s.aiLast||"まだ")+'</p>';
+    h+='<p style="color:#b5651d;margin:4px 0">最後のAI: '+esc(s.aiLast||"まだ")+'</p>';
     h+='<p style="color:#2e6f52;margin:4px 0">今の 鍵: '+(aiKeyVal()?'あり':'なし')+' ・ 今日 残り '+Math.max(0,AI_DAILY-((s.ai&&s.ai.d===todayKey())?s.ai.n:0))+'回</p>';
     h+='<input id="aiKeyIn" type="text" placeholder="AIの 鍵(APIキー)を 貼る" style="width:100%;box-sizing:border-box;padding:8px;font-size:16px;border:2px solid var(--line,#ccd);border-radius:10px" value="'+esc(s.aiKey||"")+'">';
     h+='<button type="button" class="btn go wide" data-act="aikeysave" style="margin-top:6px">鍵を 保存</button>';}
-  h+=(s.phase==="born"?'<button type="button" class="btn go wide" data-act="pause">ちゃまごんを お休み させる</button><p class="note">うごきを ぜんぶ とめて、でんちを せつやく します。画面を タッチすると おきます。</p>':'')+'<h3>文字の大きさ</h3><div class="row">';
-  ["ふつう","大きい","とても大きい"].forEach(function(t,i){h+='<button type="button" class="btn'+(s.fs===i?' on':'')+'" data-act="fs" data-v="'+i+'">'+t+'</button>';});
+  h+=(s.phase==="born"?'<button type="button" class="btn go wide" data-act="pause">ちゃまごんを 休ませる</button><p class="note">動きを 全部 止めて、電池を 節約 します。画面を タッチすると 起きます。</p>':'')+'<h3>文字の大きさ</h3><div class="row">';
+  ["普通","大きい","とても大きい"].forEach(function(t,i){h+='<button type="button" class="btn'+(s.fs===i?' on':'')+'" data-act="fs" data-v="'+i+'">'+t+'</button>';});
   h+='</div>';
-  h+='<h3>動き</h3><div class="row"><button type="button" class="btn'+(s.calm?' on':'')+'" data-act="calm" data-v="1">ひかえめ ON</button><button type="button" class="btn'+(!s.calm?' on':'')+'" data-act="calm" data-v="0">ひかえめ OFF</button></div><p class="note">ONに すると、ゆっくり 歩いたり 見回したり します。OFFに すると、走ったり 回ったり 元気に 動きます。</p>';
-    h+='<h3>ちゃまごんの 声</h3>'+(voiceOK()?'<div class="row"><button type="button" class="btn'+(s.voice?' on':'')+'" data-act="voice" data-v="1">こえ ON</button><button type="button" class="btn'+(!s.voice?' on':'')+'" data-act="voice" data-v="0">こえ OFF</button></div><p class="note">ONに すると、ちゃまごんが ことばを こえに だして しゃべります。ちいさい うちは たかい こえで、おおきく なると おちついた こえに なります。</p>':'<p class="note">この きかいでは こえが だせません。</p>');
+  h+='<h3>動き</h3><div class="row"><button type="button" class="btn'+(s.calm?' on':'')+'" data-act="calm" data-v="1">控えめ ON</button><button type="button" class="btn'+(!s.calm?' on':'')+'" data-act="calm" data-v="0">控えめ OFF</button></div><p class="note">ONに すると、ゆっくり 歩いたり 見回したり します。OFFに すると、走ったり 回ったり 元気に 動きます。</p>';
+    h+='<h3>ちゃまごんの 声</h3>'+(voiceOK()?'<div class="row"><button type="button" class="btn'+(s.voice?' on':'')+'" data-act="voice" data-v="1">声 ON</button><button type="button" class="btn'+(!s.voice?' on':'')+'" data-act="voice" data-v="0">声 OFF</button></div><p class="note">ONに すると、ちゃまごんが 言葉を 声に 出して 話します。小さい うちは 高い 声で、大きく なると 落ち着いた 声に なります。</p>':'<p class="note">この 機械では 声が 出せません。</p>');
   h+='<h3>今日の 天気</h3><div class="row">';
-  [["sun","はれ"],["cloud","くもり"],["rain","あめ"]].forEach(function(o){h+='<button type="button" class="btn'+(wxNow()===o[0]?' on':'')+'" data-act="wx" data-v="'+o[0]+'">'+o[1]+'</button>';});
+  [["sun","晴れ"],["cloud","曇り"],["rain","雨"]].forEach(function(o){h+='<button type="button" class="btn'+(wxNow()===o[0]?' on':'')+'" data-act="wx" data-v="'+o[0]+'">'+o[1]+'</button>';});
   h+='</div>';
   if(s.phase==="born"){
     h+='<h3>名前</h3><div class="row"><input class="field" id="renameField" type="text" maxlength="10" value="'+esc(s.name)+'" aria-label="なまえ" style="flex:1;width:auto;min-width:0"><button type="button" class="btn" data-act="rename">変える</button></div>';
@@ -2795,12 +2795,12 @@ function settings(){
     h+='<div class="item"><span>あなた:'+(s.me?bday(s.me):"まだ")+'</span><button type="button" class="btn" data-act="addme">'+(s.me?"直す":"入れる")+'</button>'+(s.me?'<button type="button" class="btn warn" data-act="delme">消す</button>':'')+'</div>';
     s.people.forEach(function(p){h+='<div class="item"><span>'+esc(p.name)+':'+bday(p)+'</span><button type="button" class="btn warn" data-act="delp" data-v="'+p.id+'">消す</button></div>';});
     h+='</div><button type="button" class="btn wide" data-act="addperson">大事な 人を 追加する</button>';
-    h+='<p class="note">たんじょうびと なまえは、この スマホの 中だけに 保存されます。</p>';
+    h+='<p class="note">誕生日と 名前は、この スマホの 中だけに 保存されます。</p>';
     h+='<h3>記録</h3><p>会話 '+s.talk+'回 ・ 文字 '+s.typed+'回 ・ なでなで '+s.pet+'回</p>';
     var U=s.use||{opens:0,days:0,last:0},lastd=U.last?new Date(U.last):null,lds=lastd?((lastd.getMonth()+1)+'月'+lastd.getDate()+'日'):'ーー';
-    h+='<p>ひらいた回数 '+(U.opens||0)+'回 ・ つかった日数 '+(U.days||0)+'日 ・ さいきん '+lds+'</p>';
+    h+='<p>開いた回数 '+(U.opens||0)+'回 ・ 使った日数 '+(U.days||0)+'日 ・ 最近 '+lds+'</p>';
     var FL=(s.feel&&s.feel.log)||[],fc={'たのしい':0,'ふつう':0,'つまらない':0};FL.forEach(function(e){if(fc[e.f]!=null)fc[e.f]++;});
-    if(FL.length)h+='<p>きもち … たのしい '+fc['たのしい']+' ・ ふつう '+fc['ふつう']+' ・ つまらない '+fc['つまらない']+'</p>';
+    if(FL.length)h+='<p>気持ち … 楽しい '+fc['たのしい']+' ・ 普通 '+fc['ふつう']+' ・ つまらない '+fc['つまらない']+'</p>';
     h+='<h3>直すノート</h3><button type="button" class="btn wide" data-act="noteview">ノートを 見る ('+((s.note||[]).length)+')</button><p class="note">ちゃまごんの 返事が 変だった ときは、部屋の 左下の 丸い ボタンを 押してね。あとで ここで 見返せます。</p>';
     h+='<h3>起動</h3>';
     h+='<div class="row"><button type="button" class="btn'+(s.share?' on':'')+'" data-act="share" data-v="1">ON</button><button type="button" class="btn'+(!s.share?' on':'')+'" data-act="share" data-v="0">OFF</button></div>';
@@ -2815,9 +2815,9 @@ function settings(){
     h+='</div><div class="row"><button type="button" class="btn'+(s.meals.nOn?' on':'')+'" data-act="mealn" data-v="1">夜食 あり</button><button type="button" class="btn'+(!s.meals.nOn?' on':'')+'" data-act="mealn" data-v="0">夜食 なし</button></div>';
     h+='<h3>時刻を 教える</h3><div class="row"><button type="button" class="btn'+(s.hourly?' on':'')+'" data-act="hourly" data-v="1">1時間ごとに 教える</button><button type="button" class="btn'+(!s.hourly?' on':'')+'" data-act="hourly" data-v="0">教えない</button></div>';
   }
-  ["rin","cat"].forEach(function(k){var o=s.sibs[k];if(o&&o.phase==="born")h+='<h3>'+(k==="rin"?'いもうと':'すえっこ')+'の なまえ</h3><div class="row"><input class="field" id="sibRen-'+k+'" type="text" maxlength="10" value="'+esc(o.name)+'" aria-label="なまえ" style="flex:1;width:auto;min-width:0"><button type="button" class="btn" data-act="sibren" data-v="'+k+'">変える</button></div>';});
+  ["rin","cat"].forEach(function(k){var o=s.sibs[k];if(o&&o.phase==="born")h+='<h3>'+(k==="rin"?'妹':'末っ子')+'の 名前</h3><div class="row"><input class="field" id="sibRen-'+k+'" type="text" maxlength="10" value="'+esc(o.name)+'" aria-label="なまえ" style="flex:1;width:auto;min-width:0"><button type="button" class="btn" data-act="sibren" data-v="'+k+'">変える</button></div>';});
   h+='<h3>やり直し</h3>';
-  if(resetAsk)h+='<p>たまごから やりなおします。きろくは すべて きえます。</p><div class="row"><button type="button" class="btn warn" data-act="reset2">本当に 消す</button><button type="button" class="btn" data-act="resetcancel">やめる</button></div>';
+  if(resetAsk)h+='<p>たまごから やり直します。記録は すべて 消えます。</p><div class="row"><button type="button" class="btn warn" data-act="reset2">本当に 消す</button><button type="button" class="btn" data-act="resetcancel">やめる</button></div>';
   else h+='<button type="button" class="btn warn wide" data-act="reset1">最初から やり直す</button>';
   h+='<button type="button" class="btn go wide" data-act="close">閉じる</button>';
   openSheet(h);
@@ -2925,7 +2925,7 @@ document.addEventListener("click",function(e){
   else if(a==="negtest"){s.care.t=(s.care.t||Date.now())-12*3600000;if(s.care.t<1)s.care.t=1;save();closeSheet();lastAct=Date.now()-999999;nextNeg=0;applyMood();var nmq=neglectMood();if(nmq){setFace(nmq,6000);react(say(pick(NEG_LINE[nmq])));}cmToast("かまわない "+Math.round(neglectHrs())+"時間");}
   else if(a==="muchatest"){closeSheet();lastAct=Date.now();if(asleep)wake();showNode(mbNode());}
   else if(a==="aitoggle"){s.aiOff=(v==="1")?0:1;save();settings();}
-  else if(a==="aikeysave"){var _k=$("aiKeyIn")?$("aiKeyIn").value.trim():"";s.aiKey=_k;save();settings();cmToast(_k?"鍵を 保存しました":"かぎを けしました");}
+  else if(a==="aikeysave"){var _k=$("aiKeyIn")?$("aiKeyIn").value.trim():"";s.aiKey=_k;save();settings();cmToast(_k?"鍵を 保存しました":"鍵を 消しました");}
   else if(a==="paradetest"){closeSheet();lastAct=Date.now();if(asleep)wake();paradeShow();}
   else if(a==="gagtest"){closeSheet();lastAct=Date.now();if(asleep)wake();gagShow();}
   else if(a==="wilt"){s.care.t=Date.now()-13*3600000;s.care.water=s.care.t;save();closeSheet();applyMood();}
@@ -2942,7 +2942,7 @@ document.addEventListener("click",function(e){
   else if(a==="share"){s.share=v==="1"?1:0;save();settings();if(s.share){cmToast("ON");sendUsage("open");}}
   else if(a==="noteview")noteView();
   else if(a==="notecopy")noteCopy();
-  else if(a==="noteclear")openSheet('<h2>なおすノート</h2><p>ぜんぶ けして いいですか?</p><div class="row"><button type="button" class="btn go" data-act="noteclear2">消す</button><button type="button" class="btn" data-act="noteview">やめる</button></div>');
+  else if(a==="noteclear")openSheet('<h2>直すノート</h2><p>全部 消して いいですか?</p><div class="row"><button type="button" class="btn go" data-act="noteclear2">消す</button><button type="button" class="btn" data-act="noteview">やめる</button></div>');
   else if(a==="noteclear2"){s.note=[];save();noteView();}
   else if(a==="cmtest"){closeSheet();if(mv.busy)mv.pending=function(){cmShow(v||null);};else cmShow(v||null);}
   else if(a==="xmastest"){xmasForce=!xmasForce;applyScene();renderTop();closeSheet();if(xmasForce){setFace("happy",1500);xmasToast();}}
@@ -3724,16 +3724,16 @@ function logNote(kind,q,a){
   if(s.note.length>200)s.note.shift();
   save();
 }
-function noteLabel(k){return k==="report"?"きになった":k==="miss"?"ボタンに ない こたえ":"もじで はなした";}
+function noteLabel(k){return k==="report"?"気になった":k==="miss"?"ボタンに ない 答え":"文字で 話した";}
 function noteText(){
   return (s.note||[]).map(function(e){var d=new Date(e.t);return (d.getMonth()+1)+"/"+d.getDate()+" "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2)+" ["+noteLabel(e.k)+"]"+(e.q?" Q:"+e.q:"")+(e.a?" A:"+e.a:"");}).join("\n");
 }
 function noteView(){
   var n=(s.note||[]).slice().reverse();
-  var h='<h2>なおすノート</h2><p class="note">ちゃまごんの へんじが へんだった ところや、ボタンに なかった こたえ、「きになった」で おした ところを ためています。この スマホの 中だけに あります。</p>';
-  if(!n.length){h+='<p>まだ ありません。へんだなと おもったら、へやの ひだりしたの まるい ボタンを おしてね。</p>';}
+  var h='<h2>直すノート</h2><p class="note">ちゃまごんの 返事が 変だった ところや、ボタンに なかった 答え、「気になった」で 押した ところを ためています。この スマホの 中だけに あります。</p>';
+  if(!n.length){h+='<p>まだ ありません。変だなと 思ったら、部屋の 左下の 丸い ボタンを 押してね。</p>';}
   else{
-    h+='<div class="row"><button type="button" class="btn" data-act="notecopy">ぜんぶ コピー</button><button type="button" class="btn" data-act="noteclear">ぜんぶ けす</button></div>';
+    h+='<div class="row"><button type="button" class="btn" data-act="notecopy">全部 コピー</button><button type="button" class="btn" data-act="noteclear">全部 消す</button></div>';
     n.forEach(function(e){
       var d=new Date(e.t),dt=(d.getMonth()+1)+"/"+d.getDate()+" "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2);
       h+='<div class="item" style="flex-direction:column;align-items:flex-start;gap:2px"><span style="font-size:.8rem;color:#4a6fa5">'+dt+' ・ '+noteLabel(e.k)+'</span>'+(e.q?'<span>ちゃまごん:「'+esc(e.q)+'」</span>':'')+(e.a?'<span>こたえ:「'+esc(e.a)+'」</span>':'')+'</div>';
