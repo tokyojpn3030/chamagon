@@ -589,7 +589,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-18 版X12-卵タップ";
+var APP_VER="2026-12-18 版X13-鍵を残す";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=20;
 var ADMIN=/[?&]admin=1/.test(location.search);
 function isAdmin(){return ADMIN||(s&&s.adminDev);}
@@ -2957,7 +2957,7 @@ document.addEventListener("click",function(e){
   else if(a==="test"){closeSheet();addPts(30);if(queue.length)showNode(queue.shift());}
   else if(a==="reset1"){resetAsk=true;settings();}
   else if(a==="resetcancel"){resetAsk=false;settings();}
-  else if(a==="reset2"){endVisit(true);setTimeout(buildSibs,100);curForm=null;paintForm($("charSvg"),null);want=null;$("want").classList.remove("on");$("room").classList.remove("sleeping");busy=false;mv.busy=false;mv.x=0;pet.style.transition="none";pet.style.transform="";var fs=s.fs;s=JSON.parse(JSON.stringify(DEF));s.fs=fs;save();resetAsk=false;asleep=false;$("zzz").classList.remove("on");closeSheet();boot();}
+  else if(a==="reset2"){endVisit(true);setTimeout(buildSibs,100);curForm=null;paintForm($("charSvg"),null);want=null;$("want").classList.remove("on");$("room").classList.remove("sleeping");busy=false;mv.busy=false;mv.x=0;pet.style.transition="none";pet.style.transform="";var _keep={fs:s.fs,aiKey:s.aiKey,aiOff:s.aiOff,adminDev:s.adminDev,devId:s.devId,share:s.share};s=JSON.parse(JSON.stringify(DEF));s.fs=_keep.fs;s.aiKey=_keep.aiKey||"";s.aiOff=_keep.aiOff||0;s.adminDev=_keep.adminDev||0;s.devId=_keep.devId||"";s.share=(_keep.share==null?1:_keep.share);save();resetAsk=false;asleep=false;$("zzz").classList.remove("on");closeSheet();boot();}
   else if(a==="name-ok")born($("nameField").value);
   else if(a==="pkchip"){$("pkName").value=v;}
   else if(a==="pkname-ok"){var n=$("pkName").value.trim();if(!n){$("pkErr").classList.remove("hide");return;}pk.name=n;pk.step="month";renderPicker();}
