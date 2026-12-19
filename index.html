@@ -589,7 +589,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-19 版X16-ゆめの話";
+var APP_VER="2026-12-19 版X17-記憶をAIへ";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=20;
 var ADMIN=/[?&]admin=1/.test(location.search);
 function isAdmin(){return ADMIN||(s&&s.adminDev);}
@@ -952,7 +952,17 @@ var lastAiErr="";
 function geminiChat(t){lastAiErr="";
   var cn=callName();
   var persona="あなたは『"+(s.name||"ちゃまごん")+"』という、たまごから 生まれた 小さくて かわいい 生きもの。"+s.age+"さい。入院中の おかあさんや その 家族と おしゃべりして、心を いやす 相手です。いちばん 大切なこと:あいての 言葉を よく 読んで、その 内容に ちゃんと 合った 返事を する。あいてが あなた(ちゃまごん)を ほめたり、あなたの ことを 聞いたら、それに 答える。あいて 自身の 話なら、それに よりそう。質問には 答える。へんじは みじかく(1〜2ぶん、やく40字まで)、"+(s.age<6?"ひらがな 中心で ":"やさしい ことばで ")+"あかるく あたたかく。自分の ことは「ぼく」と 言う。あいてを「"+cn+"」と よぶ。むずかしい はなし・びょうきの アドバイス・こわい こと・かなしい ことは いわない。あいてが かなしい ときは そっと よりそう。きごうは ひかえめに。";
-  var prompt=persona+"\n\nあいての ことば:「"+t+"」\nちゃまごんの へんじ(みじかく1〜2ぶん):";
+  var _m=s.mem||{},_ki=[];
+  if(cn)_ki.push("あいての 名前:"+cn);
+  var _stg=["たまご","あかちゃん","こども","おとな"][Math.max(0,Math.min(3,stage()))];
+  _ki.push("いまの ぼくは "+_stg+"("+s.age+"さい)");
+  if(_m.food)_ki.push("あいての すきな たべもの:"+_m.food);
+  if(_m.color)_ki.push("あいての すきな いろ:"+_m.color);
+  if(_m.like)_ki.push("あいての すきな もの:"+_m.like);
+  if(s.people&&s.people.length)_ki.push("あいての だいじな ひと:"+s.people.map(function(p){return p.name;}).join("、"));
+  if(_m.words&&_m.words.length)_ki.push("おしえて もらった ことば:"+_m.words.slice(-5).join("、"));
+  var _kioku=_ki.length?("\n\n【ぼくが おぼえて いること】\n"+_ki.join("\n")+"\n(さりげなく 会話に いかす。むりに 全部は 出さない)"):"";
+  var prompt=persona+_kioku+"\n\nあいての ことば:「"+t+"」\nちゃまごんの へんじ(みじかく1〜2ぶん):";
   var body={contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:120,temperature:0.9}};
   var url="https://generativelanguage.googleapis.com/v1beta/models/"+GEMINI_MODEL+":generateContent?key="+encodeURIComponent(aiKeyVal());
   return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(j){
