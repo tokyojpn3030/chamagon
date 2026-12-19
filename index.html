@@ -589,7 +589,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-19 版X15-鍵自己修復";
+var APP_VER="2026-12-19 版X16-ゆめの話";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=20;
 var ADMIN=/[?&]admin=1/.test(location.search);
 function isAdmin(){return ADMIN||(s&&s.adminDev);}
@@ -907,6 +907,7 @@ function dynTopics(){
   if(stage()>=1)out.push({id:"d-wish",text:L("…どんな こ?","どんな こに なって ほしい?","{n}、どんな こに なったら いいと おもう?","わたしがどう変わったら嬉しいですか?"),ch:[["教える",null,function(){wishSheet(true);}],["今のままでいいよ",L("えへ…♪","えへへ!","えへへ、うれしい!","ありがとうございます。嬉しいです。")]]});
   if(wv("joke"))out.push({id:"d-joke",text:L("…ぷぷ","じょうだん いうよ! "+pick(JOKES),"じょうだん いくよ。"+pick(JOKES),"冗談をひとつ。"+pick(JOKES)),ch:[["あはは",L("きゃっ♪","やったー!","わらって くれた! うれしい","笑っていただけて嬉しいです。")],["さむ〜い",L("…ぷー","えー!","えー、じしん あったのに〜","おや、自信があったのですが。")]]});
   if(m.like)out.push({id:"d-like",vars:{l:m.like},text:L("{l}… すき","{l} すきって いってたね!","{l}が すきって いってたね。{n}も すきに なってきたよ","{l}がお好きなんですよね。"),ch:[["そうだよ",L("えへ…♪","えへへ!","おぼえてるよ!","覚えています。")]]});
+  if(stage()>=2&&Math.random()<0.3){var _dre=pick([R("ぼくね、いつか 自分の お部屋を 作ってみたいんだ","いつか、自分の お部屋を 作ってみたいです"),R("がらんとした お部屋、どんな風に かざってみたい?","何もない お部屋、どんな風に してみたいですか?"),R("お店を のぞいて、かわいい ものを さがしてみたいなあ","お店で、すてきな ものを さがしてみたいです"),R("海や 山にも、いつか 一緒に 行けたら いいね","いつか、海や 山にも 一緒に 行きたいですね")]);out.push({id:"d-dream",text:_dre,ch:[["いいね!",R("えへへ、たのしみだね!","楽しみですね!")],["楽しみだね",R("うん! いつか きっとね","はい、いつかきっと。")]]});}
   var hn=homeNode();if(hn)out.push(hn);
   out.push({id:"d-teach",teach:true,text:L("ことば… おしえて?","ことば おしえて? したに うってね","あたらしい ことばを おしえて? したの らんに うってね","新しい言葉を教えてくださいますか? 下の欄に入力してください。"),ch:[["あとでね",L("…うん","うん、あとでね","うん、いつでも おしえてね","はい、いつでもどうぞ。")]]});
   if(typeof extraTopics==="function")out=out.concat(extraTopics());
