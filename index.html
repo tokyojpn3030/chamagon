@@ -589,7 +589,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-19 版X19-こども開始と2倍速";
+var APP_VER="2026-12-19 版X20-更新ボタン";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=40;
 var ADMIN=/[?&]admin=1/.test(location.search);
 function isAdmin(){return ADMIN||(s&&s.adminDev);}
@@ -2791,7 +2791,7 @@ function resumeAll(){
   wake();applyMood();
 }
 function settings(){
-  var h='<h2>設定</h2><p class="note" style="text-align:center;opacity:.7;margin-top:-6px">版 '+APP_VER+'</p>';
+  var h='<h2>設定</h2><p style="text-align:center;color:#5E6B80;font-size:.82rem;margin-top:-6px">版 '+APP_VER+'</p><button type="button" class="btn" data-act="update" style="display:block;margin:2px auto 10px">最新版に 更新</button>';
   if(isAdmin()){h+='<h3>管理者</h3><button type="button" class="btn go wide" data-act="admin">使った 様子を 見る</button><p class="note">みんなの 使った 様子(最後に使った日・回数・気持ち)を 見ます。</p>';
     h+='<h3>AI(会話)</h3>';
     h+='<div class="row"><button type="button" class="btn'+(!s.aiOff?' on':'')+'" data-act="aitoggle" data-v="1">ON</button><button type="button" class="btn'+(s.aiOff?' on':'')+'" data-act="aitoggle" data-v="0">OFF</button></div>';
@@ -2944,6 +2944,7 @@ document.addEventListener("click",function(e){
   else if(a==="muchatest"){closeSheet();lastAct=Date.now();if(asleep)wake();showNode(mbNode());}
   else if(a==="aitoggle"){s.aiOff=(v==="1")?0:1;save();settings();}
   else if(a==="aikeysave"){var _k=$("aiKeyIn")?$("aiKeyIn").value.trim():"";s.aiKey=_k;save();settings();cmToast(_k?"鍵を 保存しました":"鍵を 消しました");}
+  else if(a==="update"){location.href=location.origin+location.pathname+"?v="+Date.now();}
   else if(a==="ailink"){var _ak=(s.aiKey||"").trim();if(!_ak){cmToast("先に 鍵を 保存してね");}else{var _url="https://tokyojpn3030.github.io/chamagon/?aikey="+encodeURIComponent(_ak)+"&start=child";if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(_url).then(function(){cmToast("リンクを コピーしました");},function(){noteCopyFb(_url);});}else noteCopyFb(_url);}}
   else if(a==="paradetest"){closeSheet();lastAct=Date.now();if(asleep)wake();paradeShow();}
   else if(a==="gagtest"){closeSheet();lastAct=Date.now();if(asleep)wake();gagShow();}
