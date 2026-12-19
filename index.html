@@ -589,7 +589,7 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-19 版X18-会話もAIに";
+var APP_VER="2026-12-19 版X19-こども開始と2倍速";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=40;
 var ADMIN=/[?&]admin=1/.test(location.search);
 function isAdmin(){return ADMIN||(s&&s.adminDev);}
@@ -2154,7 +2154,7 @@ function encounter(){
 }
 
 /* ---------- phase A: growth by days, unlocks, rokuyo, clock & meals, watering ---------- */
-var AGE_DAYS=[0,2,4,6,8,10,13,16,18,21];
+var AGE_DAYS=[0,1,2,3,4,5,7,9,10,11];
 function ageFromDays(d){var a=0;for(var i=1;i<AGE_DAYS.length;i++){if(d>=AGE_DAYS[i])a=i;}return a;}
 function lifeLabel(a){return a>=9?"おとな":a>=6?a+"さい・しょうがくせい":a>=3?a+"さい・ようちえん":a+"さい";}
 var MILESTONE={
@@ -2944,7 +2944,7 @@ document.addEventListener("click",function(e){
   else if(a==="muchatest"){closeSheet();lastAct=Date.now();if(asleep)wake();showNode(mbNode());}
   else if(a==="aitoggle"){s.aiOff=(v==="1")?0:1;save();settings();}
   else if(a==="aikeysave"){var _k=$("aiKeyIn")?$("aiKeyIn").value.trim():"";s.aiKey=_k;save();settings();cmToast(_k?"鍵を 保存しました":"鍵を 消しました");}
-  else if(a==="ailink"){var _ak=(s.aiKey||"").trim();if(!_ak){cmToast("先に 鍵を 保存してね");}else{var _url="https://tokyojpn3030.github.io/chamagon/?aikey="+encodeURIComponent(_ak);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(_url).then(function(){cmToast("リンクを コピーしました");},function(){noteCopyFb(_url);});}else noteCopyFb(_url);}}
+  else if(a==="ailink"){var _ak=(s.aiKey||"").trim();if(!_ak){cmToast("先に 鍵を 保存してね");}else{var _url="https://tokyojpn3030.github.io/chamagon/?aikey="+encodeURIComponent(_ak)+"&start=child";if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(_url).then(function(){cmToast("リンクを コピーしました");},function(){noteCopyFb(_url);});}else noteCopyFb(_url);}}
   else if(a==="paradetest"){closeSheet();lastAct=Date.now();if(asleep)wake();paradeShow();}
   else if(a==="gagtest"){closeSheet();lastAct=Date.now();if(asleep)wake();gagShow();}
   else if(a==="wilt"){s.care.t=Date.now()-13*3600000;s.care.water=s.care.t;save();closeSheet();applyMood();}
@@ -2994,6 +2994,8 @@ function boot(){
   if(_akm){try{var _k=decodeURIComponent(_akm[1]).trim();if(_k){s.aiKey=_k;save();setTimeout(function(){cmToast("AIが つかえます");},700);}}catch(e){}
     var _standalone=(window.navigator&&window.navigator.standalone===true)||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches);
     if(_standalone&&history&&history.replaceState)history.replaceState(null,"",location.pathname);}
+  var _stm=location.search.match(/[?&]start=([a-z]+)/);
+  if(_stm&&(!s.phase||s.phase==="egg")&&!s.born){var _sa=({baby:1,child:4,adult:9})[_stm[1]]||4;s.phase="born";if(!s.name)s.name="ちゃまごん";s.born=Date.now();s.last=Date.now();s.age=_sa;s.gd=AGE_DAYS[Math.min(9,_sa)]||0;s.gdl=todayKey();if(!s.care)s.care={t:0,water:0};s.care.t=Date.now();s.care.water=Date.now();save();}
   setTimeout(function(){if(typeof buildSibs==="function")buildSibs();},300);
   if(s.phase==="born"&&!s.gdl&&!s.gd){s.gd=AGE_DAYS[Math.min(9,s.age)]||0;s.gdl=todayKey();save();}
   applyFs();applyScene();ballX=-($("room").clientWidth/2-32)*0.4;placeBall();renderTop();setSaid("");
