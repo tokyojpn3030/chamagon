@@ -589,8 +589,8 @@ svg[data-hat="beret"] .hat-beret,svg[data-hat="chef"] .hat-chef,svg[data-hat="sa
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-19 版X17-記憶をAIへ";
-var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=20;
+var APP_VER="2026-12-19 版X18-会話もAIに";
+var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=40;
 var ADMIN=/[?&]admin=1/.test(location.search);
 function isAdmin(){return ADMIN||(s&&s.adminDev);}
 var TESTMODE=!/github\.io$/.test(location.hostname)||/[?&]test=1/.test(location.search);
@@ -936,7 +936,10 @@ function choose(i){
   if(c[2])c[2]();
   care("talk");s.cnt.talk++;berry(false);
   if(c[3])queue.unshift(typeof c[3]==="function"?c[3]():c[3]);
-  if(c[1]){prefix=say(c[1],ctx.vars);setFace("happy",1400);if(!ctx.act)emote();addPts(2);next();}
+  if(c[1]){
+    if(!ctx.act&&!ctx.teach&&aiOn()){var _lead=($("bubble").textContent||"").trim();setFace("happy",1400);if(!ctx.act)emote();addPts(2);aiCore(c[0],_lead,false,function(txt){prefix=txt;hearts(1);next();},function(){prefix=say(c[1],ctx.vars);next();});}
+    else{prefix=say(c[1],ctx.vars);setFace("happy",1400);if(!ctx.act)emote();addPts(2);next();}
+  }
   else addPts(2);
 }
 function aiKeyVal(){return (s.aiKey&&s.aiKey.trim())||GEMINI_EMBED;}
@@ -949,7 +952,7 @@ function aiOn(){
   return (s.ai.n||0)<AI_DAILY;
 }
 var lastAiErr="";
-function geminiChat(t){lastAiErr="";
+function geminiChat(t,lead,kick){lastAiErr="";
   var cn=callName();
   var persona="あなたは『"+(s.name||"ちゃまごん")+"』という、たまごから 生まれた 小さくて かわいい 生きもの。"+s.age+"さい。入院中の おかあさんや その 家族と おしゃべりして、心を いやす 相手です。いちばん 大切なこと:あいての 言葉を よく 読んで、その 内容に ちゃんと 合った 返事を する。あいてが あなた(ちゃまごん)を ほめたり、あなたの ことを 聞いたら、それに 答える。あいて 自身の 話なら、それに よりそう。質問には 答える。へんじは みじかく(1〜2ぶん、やく40字まで)、"+(s.age<6?"ひらがな 中心で ":"やさしい ことばで ")+"あかるく あたたかく。自分の ことは「ぼく」と 言う。あいてを「"+cn+"」と よぶ。むずかしい はなし・びょうきの アドバイス・こわい こと・かなしい ことは いわない。あいてが かなしい ときは そっと よりそう。きごうは ひかえめに。";
   var _m=s.mem||{},_ki=[];
@@ -962,7 +965,9 @@ function geminiChat(t){lastAiErr="";
   if(s.people&&s.people.length)_ki.push("あいての だいじな ひと:"+s.people.map(function(p){return p.name;}).join("、"));
   if(_m.words&&_m.words.length)_ki.push("おしえて もらった ことば:"+_m.words.slice(-5).join("、"));
   var _kioku=_ki.length?("\n\n【ぼくが おぼえて いること】\n"+_ki.join("\n")+"\n(さりげなく 会話に いかす。むりに 全部は 出さない)"):"";
-  var prompt=persona+_kioku+"\n\nあいての ことば:「"+t+"」\nちゃまごんの へんじ(みじかく1〜2ぶん):";
+  var _lead=lead?("\n\nあなた(ちゃまごん)は さっき「"+lead+"」と 言いました。"):"";
+  var prompt=kick?(persona+_kioku+"\n\n今、あなた(ちゃまごん)から "+cn+"に やさしく 短く 話しかけてください。あたらしい 話題で、1〜2文、やく40字まで。質問でも ひとりごとでも いいです。")
+    :(persona+_kioku+_lead+"\n\nあいての ことば:「"+t+"」\nちゃまごんの へんじ(みじかく1〜2ぶん):");
   var body={contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:120,temperature:0.9}};
   var url="https://generativelanguage.googleapis.com/v1beta/models/"+GEMINI_MODEL+":generateContent?key="+encodeURIComponent(aiKeyVal());
   return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(j){
@@ -970,19 +975,21 @@ function geminiChat(t){lastAiErr="";
     try{return (j.candidates[0].content.parts[0].text||"").trim();}catch(e){lastAiErr="返事が空";return "";}
   });
 }
-function aiReply(t,fb){
+function aiCore(t,lead,kick,onOK,fb){
   if(!aiOn()){s.aiLast=(!aiKeyVal()?"かぎ無し":(s.aiOff?"OFF":"上限/オフライン"));save();fb();return;}
   var done=false,to=setTimeout(function(){if(done)return;done=true;s.aiLast="おそくて中止(9秒)";save();fb();},9000);
   setFace("happy",2600);react(say(L("…","えっとね…","えーとね…","ええと…")));
-  geminiChat(t).then(function(txt){
+  geminiChat(t,lead,kick).then(function(txt){
     if(done)return;done=true;clearTimeout(to);
     if(!txt){s.aiLast=lastAiErr||"返事が空";save();fb();return;}
     if(!s.ai)s.ai={d:0,n:0};
     if(s.ai.d!==todayKey()){s.ai.d=todayKey();s.ai.n=0;}
     s.ai.n++;s.aiLast="OK";save();
-    prefix=txt;setFace("happy",1600);hearts(2);emote();addPts(4);next();
+    onOK(txt);
   }).catch(function(e){if(done)return;done=true;clearTimeout(to);s.aiLast="エラー: "+((e&&e.message)||"つながらない");save();fb();});
 }
+function aiReply(t,fb){aiCore(t,null,false,function(txt){prefix=txt;setFace("happy",1600);hearts(2);emote();addPts(4);next();},fb);}
+function aiProactive(){aiCore("",null,true,function(txt){showNode({id:"d-ai",text:[txt,txt,txt,txt],ch:[["うん",R("えへへ、きいて くれて うれしい","聞いてくれて 嬉しいです")],["そうだね",R("うん! また はなそうね","はい、また お話ししましょうね")]]});},function(){nextRealScripted();});}
 function sendTyped(t){
   t=t.replace(/\s+/g," ").trim();
   if(!t||s.phase!=="born")return;
@@ -3386,6 +3393,11 @@ function activityNode(){
   var a=lru(acts);s.used[a.id]=todayKey();var m=asNode(a,true);m.id=a.id;return m;
 }
 function nextReal(){
+  if(s.phase!=="born")return;
+  if(stage()>=2&&aiOn()&&(Date.now()-lastAct<120000)&&Math.random()<0.34){aiProactive();return;}
+  nextRealScripted();
+}
+function nextRealScripted(){
   if(s.phase!=="born")return;
   if(queue.length){var qn=queue.shift();if(!th&&qn.id&&tagOf(qn))th={tag:tagOf(qn),n:1};showNode(qn);return;}
   var q=askNode();if(q){showNode(q);return;}
