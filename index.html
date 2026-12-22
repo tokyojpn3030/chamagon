@@ -2889,7 +2889,7 @@ var qrcode = function() {
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-22 版X21-QRコード";
+var APP_VER="2026-12-23 版X22-呼び名";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=40;
 var ADMIN=/[?&]admin=1/.test(location.search);
 function isAdmin(){return ADMIN||(s&&s.adminDev);}
@@ -4387,7 +4387,7 @@ var FOLLOW={
 FOLLOW.iro[1]=FOLLOW.iro[0];FOLLOW.iro[2]=FOLLOW.iro[0];
 TOPICS.forEach(function(t){var f=FOLLOW[t.id];if(!f)return;t.ch.forEach(function(c,i){if(f[i])c[3]=f[i];});});
 
-function callName(){return wv("call")||"ママ";}
+function callName(){return wv("call")||"お母さん";}
 var BABY=[
  {id:"b1",cv:1,text:L("{c}…?","","",""),ch:[["{c}だよ",L("{c}… {c}! えへ♪","","","")],["にこっ",L("きゃっ♪","","","")]]},
  {id:"b2",text:L("{n}… {n}!","","",""),ch:[["じょうず!",L("えへ…♪ {n}!","","","")],["もういっかい",L("{n}! {n}! きゃっ","","","")]]},
@@ -5109,6 +5109,11 @@ function settings(){
   h+='</div>';
   if(s.phase==="born"){
     h+='<h3>名前</h3><div class="row"><input class="field" id="renameField" type="text" maxlength="10" value="'+esc(s.name)+'" aria-label="なまえ" style="flex:1;width:auto;min-width:0"><button type="button" class="btn" data-act="rename">変える</button></div>';
+    h+='<h3>呼び名</h3><p style="color:#2e6f52;font-size:.85rem;margin:2px 0 6px">ちゃまごんが あなたを なんと 呼ぶか</p>';
+    var _cnw=callName();
+    h+='<div class="row">'+['お母さん','ママ','おばあちゃん'].map(function(cv){return '<button type="button" class="btn'+(_cnw===cv?' go':'')+'" data-act="callset" data-v="'+cv+'" style="flex:1">'+cv+'</button>';}).join('')+'</div>';
+    h+='<button type="button" class="btn wide" data-act="callfree" style="margin-top:6px">ほかの 呼び方</button>';
+    h+='<p style="color:#2e6f52;font-size:.85rem;margin:4px 0">今は「'+esc(_cnw)+'」と 呼びます</p>';
     h+='<h3>誕生日</h3><div class="list">';
     h+='<div class="item"><span>あなた:'+(s.me?bday(s.me):"まだ")+'</span><button type="button" class="btn" data-act="addme">'+(s.me?"直す":"入れる")+'</button>'+(s.me?'<button type="button" class="btn warn" data-act="delme">消す</button>':'')+'</div>';
     s.people.forEach(function(p){h+='<div class="item"><span>'+esc(p.name)+':'+bday(p)+'</span><button type="button" class="btn warn" data-act="delp" data-v="'+p.id+'">消す</button></div>';});
@@ -5206,7 +5211,10 @@ document.addEventListener("click",function(e){
   else if(a==="mealn"){s.meals.nOn=v==="1"?1:0;save();settings();}
   else if(a==="hourly"){s.hourly=v==="1"?1:0;save();settings();}
   else if(a==="d1"||a==="d14"){closeSheet();s.gd+=(a==="d1"?1:14);var an=updateAge().concat(sibEvents());for(var ai=an.length-1;ai>=0;ai--)queue.unshift(an[ai]);if(an.length)showNode(queue.shift());}
-  else if(a==="callok"){var cv2=$("callIn").value.trim();if(!cv2)return;s.wish.on.call={v:cv2,label:"「"+cv2+"」と よぶ",day:dk3()};save();closeSheet();prefix=say(L(cv2+"… "+cv2+"! おぼえた♪",cv2+"! おぼえたよ!",cv2+"、おぼえたよ!",cv2+"、覚えました。"));next();}
+  else if(a==="callset"){if(v){s.wish=s.wish||{};s.wish.on=s.wish.on||{};s.wish.on.call={v:v,label:"「"+v+"」と よぶ",day:dk3()};save();settings();cmToast("「"+v+"」と 呼びます");}}
+  else if(a==="callfree"){openSheet('<h2>なんて 呼べば いい?</h2><input class="field" id="callIn2" type="text" maxlength="10" aria-label="よびかた"><button type="button" class="btn go wide" data-act="callfreeok">これで 呼んで</button>');}
+  else if(a==="callfreeok"){var _cf=$("callIn2")?$("callIn2").value.trim():"";if(!_cf)return;s.wish=s.wish||{};s.wish.on=s.wish.on||{};s.wish.on.call={v:_cf,label:"「"+_cf+"」と よぶ",day:dk3()};save();closeSheet();settings();cmToast("「"+_cf+"」と 呼びます");}
+    else if(a==="callok"){var cv2=$("callIn").value.trim();if(!cv2)return;s.wish.on.call={v:cv2,label:"「"+cv2+"」と よぶ",day:dk3()};save();closeSheet();prefix=say(L(cv2+"… "+cv2+"! おぼえた♪",cv2+"! おぼえたよ!",cv2+"、おぼえたよ!",cv2+"、覚えました。"));next();}
   else if(a==="pause")pauseAll();
   else if(a==="resume")resumeAll();
   else if(a==="omi")omikujiSheet();
