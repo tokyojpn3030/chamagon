@@ -307,6 +307,7 @@ svg[data-ears="0"] .ea,svg[data-ears="0"] .eas{display:none}
 .app.paused *{animation-play-state:paused !important}
 .app.paused .rain,.app.paused .bfly,.app.paused .ff,.app.paused .cl{display:none !important}
 .hdate{display:block;font-size:.78rem;color:var(--ink-soft)}
+.hver{display:block;font-size:.68rem;color:#4a6fa5;margin-top:1px;letter-spacing:.3px}
 .roku{border:1px solid var(--mint-deep);background:var(--paper);color:var(--mint-deep);border-radius:999px;padding:0 8px;font-size:.78rem;font-weight:700;min-height:26px}
 .tray{position:absolute;z-index:4;height:46px;display:flex;justify-content:center;align-items:flex-end;gap:2px;padding:4px 6px;background:#B98A5E;border-radius:10px;box-shadow:0 3px 0 #8E6646;pointer-events:none}
 .tray svg{width:40px;height:40px}
@@ -2773,7 +2774,7 @@ var qrcode = function() {
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="g3o" cx="34%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0B1E3A" stop-opacity=".32"/></radialGradient></defs></svg>
 <div class="app" id="app">
   <header class="top">
-    <div class="who"><b id="hName">たまご</b><span id="hSub">もうすぐ うまれます</span><span id="hDate" class="hdate"></span></div>
+    <div class="who"><b id="hName">たまご</b><span id="hSub">もうすぐ うまれます</span><span id="hDate" class="hdate"></span><span id="hVer" class="hver"></span></div>
     <button class="gear play careobj hide" type="button" data-act="ask" id="btnAsk" data-tip="ちゃまごんの お願いを 見ます">お願い</button>
     <button class="gear play careobj hide" type="button" data-act="menu" id="btnMenu" data-tip="おみくじ・うらない・へんしん などで あそびます">楽しみ</button>
     <button class="gear" type="button" data-act="settings" id="btnSettings" data-tip="文字の大きさ・動き・こえ などを 変えられます">設定</button>
@@ -2889,7 +2890,7 @@ var qrcode = function() {
 (function(){
 "use strict";
 var KEY="chamagon_v1";
-var APP_VER="2026-12-23 版X22-呼び名";
+var APP_VER="2026-12-23 版X23-版を表示";
 var GEMINI_MODEL="gemini-3.5-flash-lite";var GEMINI_EMBED="";var AI_DAILY=40;
 var ADMIN=/[?&]admin=1/.test(location.search);
 function isAdmin(){return ADMIN||(s&&s.adminDev);}
@@ -4523,6 +4524,7 @@ function renderClock(){
   var e=$("hDate");if(!e)return;
   var d=new Date(),ri=rokuyoIdx(d),hm=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0");
   e.innerHTML=(d.getMonth()+1)+"月"+d.getDate()+"日("+WD[d.getDay()]+") "+(ri>=0?'<button type="button" class="roku" data-act="roku">'+ROKU[ri]+'</button> ':'')+hm;
+  var hv=$("hVer");if(hv)hv.textContent="版 "+APP_VER;
 }
 setInterval(renderClock,20000);
 
